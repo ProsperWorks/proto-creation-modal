@@ -1,0 +1,123 @@
+{{page-title "Tables — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Tables</h1>
+    <p class="docs-page-description">
+      Data tables are the core of our CRM views. They support multiple cell types as defined
+      in the Alloy Design System — plain text, icon+text, avatars, status tags, hyperlinks, and action buttons.
+    </p>
+  </header>
+
+  {{!-- Basic table --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Basic table</h2>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="table-col-select">
+              <input type="checkbox" class="checkbox" />
+            </th>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Stage</th>
+            <th>Owner</th>
+            <th class="table-col-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="table-cell-select"><input type="checkbox" class="checkbox" /></td>
+            <td>
+              <span class="table-cell-icon-text">
+                <Cu::Avatar @initials="JD" @size="sm" @color="grape" />
+                <span>Jane Doe</span>
+              </span>
+            </td>
+            <td class="table-cell-text">Acme Corp</td>
+            <td><Cu::StatusTag @status="active">Qualified</Cu::StatusTag></td>
+            <td>
+              <Cu::AvatarWithText @initials="MK" @name="Mark Kim" @size="sm" @color="indigo" />
+            </td>
+            <td class="table-cell-actions">
+              <div class="table-action-group">
+                <button class="btn btn-ghost btn-sm btn-icon-only" title="Edit">✎</button>
+                <button class="btn btn-ghost btn-sm btn-icon-only" title="Delete">✕</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="table-cell-select"><input type="checkbox" class="checkbox" checked /></td>
+            <td>
+              <span class="table-cell-icon-text">
+                <Cu::Avatar @initials="RB" @size="sm" @color="red" />
+                <span>Robert Brown</span>
+              </span>
+            </td>
+            <td class="table-cell-text">Globex Inc</td>
+            <td><Cu::StatusTag @status="warning">At risk</Cu::StatusTag></td>
+            <td>
+              <Cu::AvatarWithText @initials="AL" @name="Ava Lee" @size="sm" @color="green" />
+            </td>
+            <td class="table-cell-actions">
+              <div class="table-action-group">
+                <button class="btn btn-ghost btn-sm btn-icon-only" title="Edit">✎</button>
+                <button class="btn btn-ghost btn-sm btn-icon-only" title="Delete">✕</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="table-cell-select"><input type="checkbox" class="checkbox" /></td>
+            <td>
+              <span class="table-cell-icon-text">
+                <Cu::Avatar @initials="SC" @size="sm" @color="indigo" />
+                <span>Sara Chen</span>
+              </span>
+            </td>
+            <td>
+              <a href="#" class="table-cell-link">Initech Ltd</a>
+            </td>
+            <td><Cu::StatusTag @status="danger">Churned</Cu::StatusTag></td>
+            <td>
+              <Cu::AvatarWithText @initials="JD" @name="Jane Doe" @size="sm" @color="grape" />
+            </td>
+            <td class="table-cell-actions">
+              <div class="table-action-group">
+                <button class="btn btn-ghost btn-sm btn-icon-only" title="Edit">✎</button>
+                <button class="btn btn-ghost btn-sm btn-icon-only" title="Delete">✕</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <span class="table-footer-info">Showing 3 of 42 records</span>
+        <div class="table-footer-pagination">
+          <button class="btn btn-secondary btn-sm">Previous</button>
+          <button class="btn btn-secondary btn-sm">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Cell type reference --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Cell type reference</h2>
+    <p class="docs-section-description">Each cell type mirrors a Figma component variant.</p>
+    <table class="docs-prop-table">
+      <thead><tr><th>Cell type</th><th>Class / Usage</th><th>Figma name</th></tr></thead>
+      <tbody>
+        <tr><td>Plain text</td><td class="prop-name">.table-cell-text</td><td>Cell type=Plain text</td></tr>
+        <tr><td>Icon + text</td><td class="prop-name">.table-cell-icon-text</td><td>Cell type=Icon + text</td></tr>
+        <tr><td>Avatar (Avi)</td><td class="prop-name">.table-cell-avi + Cu::Avatar</td><td>Cell type=Avi</td></tr>
+        <tr><td>Hyperlink</td><td class="prop-name">.table-cell-link</td><td>Cell type=Hyperlink</td></tr>
+        <tr><td>Checkbox select</td><td class="prop-name">.table-cell-select</td><td>Cell type=Checkbox select</td></tr>
+        <tr><td>Status</td><td class="prop-name">Cu::StatusTag</td><td>Cell type=Status</td></tr>
+        <tr><td>Role</td><td class="prop-name">.tag-role</td><td>Cell type=Role</td></tr>
+        <tr><td>Actions</td><td class="prop-name">.table-cell-actions</td><td>Cell type=1/2/3 Action</td></tr>
+        <tr><td>Drag handle</td><td class="prop-name">.table-cell-drag</td><td>Cell type=Grabber</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

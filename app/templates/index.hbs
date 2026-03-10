@@ -1,0 +1,288 @@
+{{page-title "Prototype"}}
+
+<div class="prototype-shell">
+  <header class="topbar">
+    <a href="/" class="topbar-brand">
+      <img class="proto-logo" src="/logo.svg" alt="Logo" />
+    </a>
+    <nav class="topbar-actions">
+      <Cu::ThemeToggle />
+      <a href="/design-system" class="btn btn-ghost btn-sm">Design System</a>
+    </nav>
+  </header>
+
+  <main class="prototype-main">
+    <div class="modal">
+
+      {{! Modal header }}
+      <div class="modal-header">
+        <div class="d-flex items-center gap-2">
+          <Cu::Icon @name="person" @size="4" @color="black-2" />
+          <span class="modal-title">Add a person</span>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close">
+          <Cu::Icon @name="close" @size="4" />
+        </button>
+      </div>
+
+      {{! Modal body }}
+      <div class="modal-body">
+
+        {{! Avatar }}
+        <div class="mb-4">
+          <Cu::Avatar @initials="A" @color="grape" @size="lg" />
+        </div>
+
+        {{#if this.showAllDetails}}
+
+          {{! ── EXPANDED STATE ── }}
+
+          {{! Full name section }}
+          <p class="proto-fullname-label">
+            Full name
+            <span class="form-required" aria-hidden="true">*</span>
+          </p>
+          <div class="proto-form-grid-2 mb-3">
+            <Cu::Input @placeholder="First name" @value={{this.firstName}} />
+            <Cu::Input @placeholder="Last name" @value={{this.lastName}} />
+          </div>
+          <Cu::Input @placeholder="Middle Name" class="mb-3" />
+          <div class="proto-form-grid-2 mb-4">
+            <Cu::Input @placeholder="Prefix" />
+            <Cu::Input @placeholder="Suffix" />
+          </div>
+
+          {{! Company + Title }}
+          <div class="proto-form-grid-2 mb-3">
+            <Cu::Input
+              @label="Company"
+              @placeholder="Company"
+              @value={{this.company}}
+              @onChange={{fn this.updateField "company"}}
+            />
+            <Cu::Input
+              @label="Title"
+              @placeholder="Title"
+              @value={{this.title}}
+              @onChange={{fn this.updateField "title"}}
+            />
+          </div>
+
+          {{! Quick Note }}
+          <Cu::Input @label="Quick Note" @placeholder="Quick Note" class="mb-3" />
+
+          {{! Industry + Contact Type }}
+          <div class="proto-form-grid-2 mb-3">
+            <div class="form-group">
+              <label class="form-label">Industry</label>
+              <select class="form-control">
+                <option value="">Select</option>
+                <option>Technology</option>
+                <option>Finance</option>
+                <option>Healthcare</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact Type</label>
+              <select class="form-control">
+                <option>Potential Customer</option>
+                <option>Customer</option>
+                <option>Partner</option>
+              </select>
+            </div>
+          </div>
+
+          {{! Owner + User Custom Field }}
+          <div class="proto-form-grid-2 mb-3">
+            <div class="form-group">
+              <label class="form-label">Owner</label>
+              <div class="proto-owner-field">
+                <span class="pill pill-sm">
+                  <span class="pill-label">Rosa Kiehn</span>
+                  <button type="button" class="pill-dismiss" aria-label="Remove owner">
+                    <Cu::Icon @name="close" @size="3" />
+                  </button>
+                </span>
+              </div>
+            </div>
+            <Cu::Input
+              @label="User Custom Field"
+              @placeholder="User Custom Field"
+              @required={{true}}
+              @value={{this.userCustomField}}
+              @onChange={{fn this.updateField "userCustomField"}}
+            />
+          </div>
+
+          {{! Work Email + Work Phone }}
+          <div class="proto-form-grid-2 mb-3">
+            <Cu::Input
+              @label="Work Email"
+              @placeholder="Work Email"
+              @value={{this.workEmail}}
+              @onChange={{fn this.updateField "workEmail"}}
+            />
+            <Cu::Input
+              @label="Work Phone"
+              @placeholder="Work Phone"
+              @value={{this.workPhone}}
+              @onChange={{fn this.updateField "workPhone"}}
+            />
+          </div>
+
+          {{! Work Website + LinkedIn }}
+          <div class="proto-form-grid-2 mb-3">
+            <Cu::Input
+              @label="Work Website"
+              @placeholder="Work Website"
+              @required={{true}}
+              @value={{this.workWebsite}}
+              @onChange={{fn this.updateField "workWebsite"}}
+            />
+            <Cu::Input @label="LinkedIn" @placeholder="LinkedIn" />
+          </div>
+
+          {{! Street + City }}
+          <div class="proto-address-grid mb-3">
+            <Cu::Input @label="Street" @placeholder="Street" />
+            <Cu::Input @label="City" @placeholder="City" />
+          </div>
+
+          {{! State + Zip/Postal Code + Country }}
+          <div class="proto-form-grid-3 mb-3">
+            <Cu::Input @label="State" @placeholder="State" />
+            <Cu::Input @label="Zip/Postal Code" @placeholder="Zip/Postal Code" />
+            <Cu::Input @label="Country" @placeholder="Country" />
+          </div>
+
+          {{! Visibility + Tags }}
+          <div class="proto-form-grid-2 mb-3">
+            <div class="form-group">
+              <label class="form-label">Visibility</label>
+              <div class="proto-input-trailing">
+                <input type="text" class="form-control" value="0 users" readonly />
+                <span class="proto-trailing-icon">
+                  <Cu::Icon @name="edit" @size="4" />
+                </span>
+              </div>
+            </div>
+            <Cu::Input
+              @label="Tags"
+              @placeholder="Tags"
+              @value={{this.tags}}
+              @onChange={{fn this.updateField "tags"}}
+            />
+          </div>
+
+          {{! Description }}
+          <div class="form-group mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" placeholder="Description" rows="2"></textarea>
+          </div>
+
+          {{! Anniversary }}
+          <div class="form-group proto-half-width">
+            <label class="form-label">Anniversary</label>
+            <div class="proto-input-trailing">
+              <input type="text" class="form-control" placeholder="Anniversary" />
+              <span class="proto-trailing-icon">
+                <Cu::Icon @name="calendar" @size="4" />
+              </span>
+            </div>
+          </div>
+
+        {{else}}
+
+          {{! ── COLLAPSED STATE ── }}
+
+          {{! Required section }}
+          <p class="proto-section-label">Required</p>
+          <Cu::Input
+            @placeholder="Full name"
+            @value={{this.fullName}}
+            @onChange={{fn this.updateField "fullName"}}
+            class="mb-3"
+          />
+          <div class="proto-form-grid-2 mb-4">
+            <Cu::Input
+              @placeholder="User Custom Field"
+              @value={{this.userCustomField}}
+              @onChange={{fn this.updateField "userCustomField"}}
+            />
+            <Cu::Input
+              @placeholder="Work Website"
+              @value={{this.workWebsite}}
+              @onChange={{fn this.updateField "workWebsite"}}
+            />
+          </div>
+
+          {{! Basic Details section }}
+          <p class="proto-section-label">Basic Details</p>
+          <div class="proto-form-grid-2 mb-3">
+            <Cu::Input
+              @placeholder="Company"
+              @value={{this.company}}
+              @onChange={{fn this.updateField "company"}}
+            />
+            <Cu::Input
+              @placeholder="Title"
+              @value={{this.title}}
+              @onChange={{fn this.updateField "title"}}
+            />
+          </div>
+          <div class="proto-form-grid-2 mb-3">
+            <div class="form-group">
+              <div class="proto-owner-field">
+                <span class="pill pill-sm">
+                  <span class="pill-label">Rosa Kiehn</span>
+                  <button type="button" class="pill-dismiss" aria-label="Remove owner">
+                    <Cu::Icon @name="close" @size="3" />
+                  </button>
+                </span>
+              </div>
+            </div>
+            <Cu::Input
+              @placeholder="Work Email"
+              @value={{this.workEmail}}
+              @onChange={{fn this.updateField "workEmail"}}
+            />
+          </div>
+          <div class="proto-form-grid-2">
+            <Cu::Input
+              @placeholder="Work Phone"
+              @value={{this.workPhone}}
+              @onChange={{fn this.updateField "workPhone"}}
+            />
+            <Cu::Input
+              @placeholder="Tags"
+              @value={{this.tags}}
+              @onChange={{fn this.updateField "tags"}}
+            />
+          </div>
+
+        {{/if}}
+
+      </div>
+
+      {{! Modal footer }}
+      <div class="modal-footer justify-between">
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm d-flex items-center gap-1"
+          {{on "click" this.toggleDetails}}
+        >
+          <Cu::Icon
+            @name={{if this.showAllDetails "chevron-up" "chevron-down"}}
+            @size="4"
+          />
+          {{if this.showAllDetails "Show less" "Show all details"}}
+        </button>
+        <div class="d-flex gap-2">
+          <Cu::Button @variant="secondary">Cancel</Cu::Button>
+          <Cu::Button @variant="primary">Save</Cu::Button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>

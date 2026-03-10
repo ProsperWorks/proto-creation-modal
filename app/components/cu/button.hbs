@@ -1,0 +1,30 @@
+{{!--
+  cu/button — Copper Button component
+
+  @arg variant  {string}  'primary' | 'secondary' | 'ghost' | 'destructive' | 'link'
+  @arg size      {string}  'sm' | 'md' (default) | 'lg'
+  @arg disabled  {boolean} Disables the button
+  @arg type      {string}  HTML button type: 'button' (default) | 'submit' | 'reset'
+  @arg iconOnly  {boolean} Square aspect ratio for icon-only buttons
+
+  Usage:
+    <Cu::Button @variant="primary">Save</Cu::Button>
+    <Cu::Button @variant="secondary" @size="sm">Cancel</Cu::Button>
+    <Cu::Button @variant="ghost" @iconOnly={{true}}>...</Cu::Button>
+--}}
+
+<button
+  type={{or @type "button"}}
+  class={{concat
+    "btn"
+    " btn-" (or @variant "primary")
+    (if (eq @size "sm") " btn-sm")
+    (if (eq @size "lg") " btn-lg")
+    (if @iconOnly " btn-icon-only")
+    (if @class (concat " " @class))
+  }}
+  disabled={{@disabled}}
+  ...attributes
+>
+  {{yield}}
+</button>

@@ -1,0 +1,322 @@
+{{page-title "Forms — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Forms</h1>
+    <p class="docs-page-description">
+      Form controls follow a consistent 36px height for inputs, with matching border-radius and focus styles.
+    </p>
+  </header>
+
+  {{!-- Text inputs --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Text input</h2>
+    <p class="docs-section-description">
+      Use <code class="docs-inline-code">&lt;Cu::Input&gt;</code> for all single-line text fields.
+      Pass <code class="docs-inline-code">@hint</code> for helper text, <code class="docs-inline-code">@error</code> to trigger the error state, and <code class="docs-inline-code">@disabled</code> to prevent interaction.
+    </p>
+    <div class="docs-canvas docs-canvas-block" style="max-width: 400px;">
+      <Cu::Input @label="Full name" @placeholder="Jane Doe" />
+      <Cu::Input @label="Email" @placeholder="jane@example.com" @hint="We'll never share your email." />
+      <Cu::Input @label="Password" @type="password" @placeholder="••••••••" @error="Password is required." />
+      <Cu::Input @label="Disabled" @placeholder="Not editable" @disabled={{true}} />
+    </div>
+    <div class="docs-code">
+      <code>{{!-- Basic --}}
+&lt;Cu::Input @label="Full name" @placeholder="Jane Doe" /&gt;
+
+{{!-- With hint --}}
+&lt;Cu::Input @label="Email" @placeholder="jane@example.com" @hint="We'll never share your email." /&gt;
+
+{{!-- Error state --}}
+&lt;Cu::Input @label="Password" @type="password" @error="Password is required." /&gt;
+
+{{!-- Disabled --}}
+&lt;Cu::Input @label="Disabled" @placeholder="Not editable" @disabled={{true}} /&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Label options --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Label options</h2>
+    <p class="docs-section-description">
+      Add <code class="docs-inline-code">@required</code> to append a red asterisk after the label text.
+      Use <code class="docs-inline-code">@labelIcon</code> with any icon name to display a 12px icon inline in the label.
+    </p>
+    <div class="docs-canvas docs-canvas-block" style="max-width: 400px;">
+      <Cu::Input @label="Default label" @placeholder="Plain label" />
+      <Cu::Input @label="Required field" @placeholder="Asterisk shown" @required={{true}} />
+      <Cu::Input @label="Due date" @labelIcon="calendar" @placeholder="Pick a date" />
+      <Cu::Input @label="Assigned to" @labelIcon="person" @placeholder="Search team members" @required={{true}} />
+    </div>
+    <div class="docs-code">
+      <code>{{!-- Required --}}
+&lt;Cu::Input @label="Required field" @required={{true}} /&gt;
+
+{{!-- Icon in label --}}
+&lt;Cu::Input @label="Due date" @labelIcon="calendar" @placeholder="Pick a date" /&gt;
+
+{{!-- Required + icon --}}
+&lt;Cu::Input @label="Assigned to" @labelIcon="person" @required={{true}} /&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Input sizes --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Input sizes</h2>
+    <p class="docs-section-description">
+      Three heights available via <code class="docs-inline-code">@size</code>: <code class="docs-inline-code">sm</code> (28px), <code class="docs-inline-code">md</code> (36px, default), and <code class="docs-inline-code">lg</code> (44px).
+    </p>
+    <div class="docs-canvas docs-canvas-block" style="max-width: 400px;">
+      <Cu::Input @size="sm" @placeholder="Small — 28px" />
+      <Cu::Input @placeholder="Medium — 36px (default)" />
+      <Cu::Input @size="lg" @placeholder="Large — 44px" />
+    </div>
+    <div class="docs-code">
+      <code>&lt;Cu::Input @size="sm" @placeholder="Small — 28px" /&gt;
+&lt;Cu::Input @placeholder="Medium — 36px (default)" /&gt;
+&lt;Cu::Input @size="lg" @placeholder="Large — 44px" /&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Input with icon --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Input with icon</h2>
+    <p class="docs-section-description">
+      Wrap the native input in <code class="docs-inline-code">.input-wrapper</code> and place a
+      <code class="docs-inline-code">Cu::Icon</code> with class <code class="docs-inline-code">.input-icon-leading</code>
+      or <code class="docs-inline-code">.input-icon-trailing</code>. Add <code class="docs-inline-code">.has-trailing-icon</code>
+      to the wrapper when using a trailing icon so the input gets the right padding.
+    </p>
+    <div class="docs-canvas docs-canvas-block" style="max-width: 400px;">
+      <div class="form-group">
+        <label class="form-label">Search</label>
+        <div class="input-wrapper">
+          <Cu::Icon @name="search" @size={{4}} @color="black-1" class="input-icon-leading" />
+          <input type="text" class="form-control" placeholder="Search…" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Website</label>
+        <div class="input-wrapper has-trailing-icon">
+          <input type="text" class="form-control" placeholder="https://example.com" />
+          <Cu::Icon @name="link" @size={{4}} @color="black-1" class="input-icon-trailing" />
+        </div>
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>{{!-- Leading icon --}}
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Search&lt;/label&gt;
+  &lt;div class="input-wrapper"&gt;
+    &lt;Cu::Icon @name="search" @size={{4}} @color="black-1" class="input-icon-leading" /&gt;
+    &lt;input type="text" class="form-control" placeholder="Search…" /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+{{!-- Trailing icon --}}
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Website&lt;/label&gt;
+  &lt;div class="input-wrapper has-trailing-icon"&gt;
+    &lt;input type="text" class="form-control" placeholder="https://example.com" /&gt;
+    &lt;Cu::Icon @name="link" @size={{4}} @color="black-1" class="input-icon-trailing" /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Select --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Select</h2>
+    <p class="docs-section-description">
+      Apply <code class="docs-inline-code">select.form-control</code> to a native <code class="docs-inline-code">&lt;select&gt;</code>
+      element inside a <code class="docs-inline-code">.form-group</code>. The custom dropdown arrow is injected via CSS.
+    </p>
+    <div class="docs-canvas docs-canvas-block" style="max-width: 300px;">
+      <div class="form-group">
+        <label class="form-label">Stage</label>
+        <select class="form-control">
+          <option>Select a stage…</option>
+          <option>Prospect</option>
+          <option>Qualified</option>
+          <option>Proposal</option>
+          <option>Closed Won</option>
+        </select>
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Stage&lt;/label&gt;
+  &lt;select class="form-control"&gt;
+    &lt;option&gt;Select a stage…&lt;/option&gt;
+    &lt;option&gt;Prospect&lt;/option&gt;
+    &lt;option&gt;Qualified&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Textarea --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Textarea</h2>
+    <p class="docs-section-description">
+      Apply <code class="docs-inline-code">textarea.form-control</code> to a native textarea. Height is driven by the
+      <code class="docs-inline-code">rows</code> attribute; the element is vertically resizable.
+    </p>
+    <div class="docs-canvas docs-canvas-block" style="max-width: 400px;">
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-control" rows="4" placeholder="Add a note…"></textarea>
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Notes&lt;/label&gt;
+  &lt;textarea class="form-control" rows="4" placeholder="Add a note…"&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Checkbox --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Checkbox</h2>
+    <p class="docs-section-description">
+      Wrap a native <code class="docs-inline-code">input[type=checkbox]</code> and a
+      <code class="docs-inline-code">.checkbox-label</code> span inside a
+      <code class="docs-inline-code">label.checkbox-wrapper</code>. The wrapper is the click target — no JavaScript needed.
+    </p>
+    <div class="docs-canvas docs-canvas-block">
+      <label class="checkbox-wrapper">
+        <input type="checkbox" class="checkbox" />
+        <span class="checkbox-label">Unchecked</span>
+      </label>
+      <label class="checkbox-wrapper">
+        <input type="checkbox" class="checkbox" checked />
+        <span class="checkbox-label">Checked</span>
+      </label>
+      <label class="checkbox-wrapper">
+        <input type="checkbox" class="checkbox" disabled />
+        <span class="checkbox-label">Disabled</span>
+      </label>
+      <label class="checkbox-wrapper">
+        <input type="checkbox" class="checkbox" disabled checked />
+        <span class="checkbox-label">Disabled checked</span>
+      </label>
+    </div>
+    <div class="docs-code">
+      <code>&lt;label class="checkbox-wrapper"&gt;
+  &lt;input type="checkbox" class="checkbox" /&gt;
+  &lt;span class="checkbox-label"&gt;Label&lt;/span&gt;
+&lt;/label&gt;
+
+{{!-- Checked --}}
+&lt;label class="checkbox-wrapper"&gt;
+  &lt;input type="checkbox" class="checkbox" checked /&gt;
+  &lt;span class="checkbox-label"&gt;Checked&lt;/span&gt;
+&lt;/label&gt;
+
+{{!-- Disabled --}}
+&lt;label class="checkbox-wrapper"&gt;
+  &lt;input type="checkbox" class="checkbox" disabled /&gt;
+  &lt;span class="checkbox-label"&gt;Disabled&lt;/span&gt;
+&lt;/label&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Radio --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Radio</h2>
+    <p class="docs-section-description">
+      Same structure as checkbox — use <code class="docs-inline-code">label.radio-wrapper</code> with
+      <code class="docs-inline-code">input[type=radio].radio</code>. Group related radios with a shared <code class="docs-inline-code">name</code> attribute.
+    </p>
+    <div class="docs-canvas docs-canvas-block">
+      <label class="radio-wrapper">
+        <input type="radio" class="radio" name="demo-radio" />
+        <span class="checkbox-label">Option A</span>
+      </label>
+      <label class="radio-wrapper">
+        <input type="radio" class="radio" name="demo-radio" checked />
+        <span class="checkbox-label">Option B (selected)</span>
+      </label>
+      <label class="radio-wrapper">
+        <input type="radio" class="radio" name="demo-radio" disabled />
+        <span class="checkbox-label">Disabled</span>
+      </label>
+    </div>
+    <div class="docs-code">
+      <code>&lt;label class="radio-wrapper"&gt;
+  &lt;input type="radio" class="radio" name="group" /&gt;
+  &lt;span class="checkbox-label"&gt;Option A&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;label class="radio-wrapper"&gt;
+  &lt;input type="radio" class="radio" name="group" checked /&gt;
+  &lt;span class="checkbox-label"&gt;Option B (selected)&lt;/span&gt;
+&lt;/label&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Toggle --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Toggle</h2>
+    <p class="docs-section-description">
+      A <code class="docs-inline-code">.toggle</code> wraps a hidden <code class="docs-inline-code">input[type=checkbox]</code>
+      with a <code class="docs-inline-code">.toggle-track</code> and <code class="docs-inline-code">.toggle-thumb</code>.
+      Place it inside a <code class="docs-inline-code">.toggle-wrapper</code> alongside a label.
+    </p>
+    <div class="docs-canvas docs-canvas-block">
+      <div class="toggle-wrapper">
+        <div class="toggle">
+          <input type="checkbox" id="toggle-off" />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </div>
+        <label class="checkbox-label" for="toggle-off">Off</label>
+      </div>
+      <div class="toggle-wrapper">
+        <div class="toggle">
+          <input type="checkbox" id="toggle-on" checked />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </div>
+        <label class="checkbox-label" for="toggle-on">On</label>
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;div class="toggle-wrapper"&gt;
+  &lt;div class="toggle"&gt;
+    &lt;input type="checkbox" id="my-toggle" /&gt;
+    &lt;span class="toggle-track"&gt;
+      &lt;span class="toggle-thumb"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;label class="checkbox-label" for="my-toggle"&gt;Enable notifications&lt;/label&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Props --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Cu::Input props</h2>
+    <table class="docs-prop-table">
+      <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="prop-name">@label</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Label text rendered above the input</td></tr>
+        <tr><td class="prop-name">@labelIcon</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Icon name shown inline in the label (12px)</td></tr>
+        <tr><td class="prop-name">@required</td><td class="prop-type">boolean</td><td class="prop-default">false</td><td>Appends a red asterisk to the label and sets the native required attribute</td></tr>
+        <tr><td class="prop-name">@placeholder</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Input placeholder text</td></tr>
+        <tr><td class="prop-name">@hint</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Helper text shown below the input</td></tr>
+        <tr><td class="prop-name">@error</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Validation message — also triggers the red border error state</td></tr>
+        <tr><td class="prop-name">@size</td><td class="prop-type">string</td><td class="prop-default">'md'</td><td>'sm' (28px) | 'md' (36px) | 'lg' (44px)</td></tr>
+        <tr><td class="prop-name">@type</td><td class="prop-type">string</td><td class="prop-default">'text'</td><td>HTML input type (text, password, email, etc.)</td></tr>
+        <tr><td class="prop-name">@value</td><td class="prop-type">any</td><td class="prop-default">—</td><td>Bound value</td></tr>
+        <tr><td class="prop-name">@onChange</td><td class="prop-type">action</td><td class="prop-default">—</td><td>Called on input — receives the native Event</td></tr>
+        <tr><td class="prop-name">@disabled</td><td class="prop-type">boolean</td><td class="prop-default">false</td><td>Disables the input</td></tr>
+        <tr><td class="prop-name">@id</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Ties the label's for attribute to the input</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

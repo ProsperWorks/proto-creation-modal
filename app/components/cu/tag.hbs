@@ -1,0 +1,37 @@
+{{!--
+  cu/tag — Colored label tag, optionally dismissible
+  Mirrors Figma "Tag" component (node 9696:52)
+
+  @arg color       {string}   'grape' (default) | 'indigo' | 'purple' | 'pink' | 'red' |
+                               'teal' | 'green' | 'yellow' | 'grey' | 'ghost'
+  @arg size        {string}   '' (default, 24px) | 'sm' (20px)
+  @arg dismissible {boolean}  Show the remove/close button
+  @arg onDismiss   {action}   Fired when the dismiss button is clicked
+
+  Usage:
+    <Cu::Tag @color="green">Active</Cu::Tag>
+    <Cu::Tag @color="grape" @size="sm">Pro</Cu::Tag>
+    <Cu::Tag @color="red" @dismissible={{true}} @onDismiss={{this.remove}}>Urgent</Cu::Tag>
+--}}
+
+<span
+  class={{concat
+    "tag"
+    " tag-" (or @color "grape")
+    (if (eq @size "sm") " tag-sm")
+    (if @class (concat " " @class))
+  }}
+  ...attributes
+>
+  {{yield}}
+  {{#if @dismissible}}
+    <button
+      type="button"
+      class="tag-dismiss"
+      aria-label="Remove"
+      {{on "click" this.handleDismiss}}
+    >
+      <Cu::Icon @name="close" @size={{3}} />
+    </button>
+  {{/if}}
+</span>

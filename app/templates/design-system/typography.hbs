@@ -1,0 +1,148 @@
+{{page-title "Typography — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Typography</h1>
+    <p class="docs-page-description">
+      We use <strong>Inter</strong> across all weights. The scale follows a 14px default body
+      with tighter headings using <code class="docs-inline-code">letter-spacing: -0.4px</code>.
+    </p>
+  </header>
+
+  {{!-- Heading scale --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Heading scale</h2>
+    <p class="docs-section-description">Headings use semibold (600) with tight line-height.</p>
+    <div class="docs-canvas docs-canvas-block">
+      <div class="type-specimen">
+        <div class="type-meta">H1 / 36px</div>
+        <div class="type-sample h1">The quick brown fox</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">H2 / 30px</div>
+        <div class="type-sample h2">The quick brown fox</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">H3 / 24px</div>
+        <div class="type-sample h3">The quick brown fox</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">H4 / 22px</div>
+        <div class="type-sample h4">The quick brown fox</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">H5 / 20px</div>
+        <div class="type-sample h5">The quick brown fox</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">H6 / 18px</div>
+        <div class="type-sample h6">The quick brown fox</div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Body scale --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Body scale</h2>
+    <p class="docs-section-description">
+      Body defaults to 14px / regular. Classes can be applied to any element.
+    </p>
+    <div class="docs-canvas docs-canvas-block">
+      <div class="type-specimen">
+        <div class="type-meta">.text-body-lg</div>
+        <div class="type-sample text-body-lg">The quick brown fox jumps over the lazy dog — 16px Regular</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-body</div>
+        <div class="type-sample text-body">The quick brown fox jumps over the lazy dog — 14px Regular</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-body-sm</div>
+        <div class="type-sample text-body-sm">The quick brown fox jumps over the lazy dog — 12px Regular</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-caption</div>
+        <div class="type-sample text-caption">The quick brown fox jumps over the lazy dog — 10px Regular</div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Weights --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Weight modifiers</h2>
+    <div class="docs-canvas docs-canvas-block">
+      <div class="type-specimen">
+        <div class="type-meta">.text-regular</div>
+        <div class="type-sample text-regular">Inter Regular — 400</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-medium</div>
+        <div class="type-sample text-medium">Inter Medium — 500</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-semibold</div>
+        <div class="type-sample text-semibold">Inter Semibold — 600</div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Color utility --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Color modifiers</h2>
+    <div class="docs-canvas docs-canvas-block">
+      <div class="type-specimen">
+        <div class="type-meta">.text-primary</div>
+        <div class="type-sample text-primary text-body">Primary text color — $black-3</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-secondary</div>
+        <div class="type-sample text-secondary text-body">Secondary text color — $black-2</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-tertiary</div>
+        <div class="type-sample text-tertiary text-body">Tertiary text color — $black-1</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-link</div>
+        <div class="type-sample text-link text-body">Link text color — $grape-purple</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-success</div>
+        <div class="type-sample text-success text-body">Success — $green-7</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">.text-danger</div>
+        <div class="type-sample text-danger text-body">Danger — $red-7</div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Token reference --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">SCSS variables</h2>
+    <table class="docs-prop-table">
+      <thead>
+        <tr><th>Variable</th><th>Value</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="prop-name">$font-family-base</td><td class="prop-type">'Inter', system</td><td>Base font stack</td></tr>
+        <tr><td class="prop-name">$font-size-0</td><td class="prop-type">10px</td><td>Micro / caption</td></tr>
+        <tr><td class="prop-name">$font-size-1</td><td class="prop-type">12px</td><td>Small / label</td></tr>
+        <tr><td class="prop-name">$font-size-2</td><td class="prop-type">14px</td><td>Body default</td></tr>
+        <tr><td class="prop-name">$font-size-3</td><td class="prop-type">16px</td><td>Body large</td></tr>
+        <tr><td class="prop-name">$font-size-4</td><td class="prop-type">18px</td><td>H6</td></tr>
+        <tr><td class="prop-name">$font-size-5</td><td class="prop-type">20px</td><td>H5</td></tr>
+        <tr><td class="prop-name">$font-size-6</td><td class="prop-type">22px</td><td>H4</td></tr>
+        <tr><td class="prop-name">$font-size-7</td><td class="prop-type">24px</td><td>H3</td></tr>
+        <tr><td class="prop-name">$font-size-8</td><td class="prop-type">30px</td><td>H2</td></tr>
+        <tr><td class="prop-name">$font-size-9</td><td class="prop-type">36px</td><td>H1</td></tr>
+        <tr><td class="prop-name">$font-weight-regular</td><td class="prop-type">400</td><td>Regular</td></tr>
+        <tr><td class="prop-name">$font-weight-medium</td><td class="prop-type">500</td><td>Medium</td></tr>
+        <tr><td class="prop-name">$font-weight-semibold</td><td class="prop-type">600</td><td>Semibold (heaviest)</td></tr>
+        <tr><td class="prop-name">$line-height-tight</td><td class="prop-type">1.2</td><td>Headings</td></tr>
+        <tr><td class="prop-name">$line-height-base</td><td class="prop-type">1.6</td><td>Body / UI</td></tr>
+        <tr><td class="prop-name">$letter-spacing-tight</td><td class="prop-type">-0.4px</td><td>Large headings</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

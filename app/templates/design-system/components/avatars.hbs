@@ -1,0 +1,111 @@
+{{page-title "Avatars — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Avatars</h1>
+    <p class="docs-page-description">
+      Circular profile images with initials fallback. Used in table cells, navigation, and contact displays.
+    </p>
+  </header>
+
+  {{!-- Sizes --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Sizes</h2>
+    <div class="docs-canvas" style="align-items: flex-end; gap: 12px;">
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Avatar @initials="J" @size="2xs" />
+        <span class="docs-canvas-size-label">16px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Avatar @initials="JD" @size="xs" />
+        <span class="docs-canvas-size-label">20px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Avatar @initials="JD" @size="sm" />
+        <span class="docs-canvas-size-label">24px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Avatar @initials="JD" @size="md" />
+        <span class="docs-canvas-size-label">32px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Avatar @initials="JD" @size="lg" />
+        <span class="docs-canvas-size-label">40px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Avatar @initials="JD" @size="xl" />
+        <span class="docs-canvas-size-label">48px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Avatar @initials="JD" @size="3xl" />
+        <span class="docs-canvas-size-label">56px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Avatar @initials="JD" @size="2xl" />
+        <span class="docs-canvas-size-label">64px</span>
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;Cu::Avatar @initials="J"  @size="2xs" /&gt; {{!-- 16px --}}
+&lt;Cu::Avatar @initials="JD" @size="xs" /&gt;  {{!-- 20px --}}
+&lt;Cu::Avatar @initials="JD" @size="sm" /&gt;  {{!-- 24px --}}
+&lt;Cu::Avatar @initials="JD" @size="md" /&gt;  {{!-- 32px, default --}}
+&lt;Cu::Avatar @initials="JD" @size="lg" /&gt;  {{!-- 40px --}}
+&lt;Cu::Avatar @initials="JD" @size="xl" /&gt;  {{!-- 48px --}}
+&lt;Cu::Avatar @initials="JD" @size="3xl" /&gt; {{!-- 56px --}}
+&lt;Cu::Avatar @initials="JD" @size="2xl" /&gt; {{!-- 64px --}}</code>
+    </div>
+  </div>
+
+  {{!-- Color variants --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Color variants</h2>
+    <p class="docs-section-description">Assign colors procedurally based on user or entity ID.</p>
+    <div class="docs-canvas">
+      <Cu::Avatar @initials="JD" @color="grape" />
+      <Cu::Avatar @initials="MK" @color="indigo" />
+      <Cu::Avatar @initials="AL" @color="green" />
+      <Cu::Avatar @initials="RB" @color="red" />
+      <Cu::Avatar @initials="TW" @color="grey" />
+    </div>
+  </div>
+
+  {{!-- With text --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Avatar with text</h2>
+    <p class="docs-section-description">Combines avatar with a name and optional subtitle. Used in table cells and list items.</p>
+    <div class="docs-canvas docs-canvas-block">
+      <Cu::AvatarWithText @initials="JD" @name="Jane Doe" />
+      <Cu::AvatarWithText @initials="MK" @name="Mark Kim" @sub="mark@example.com" @color="indigo" />
+      <Cu::AvatarWithText @initials="AL" @name="Ava Lee" @sub="Account Executive" @size="lg" @color="green" />
+    </div>
+    <div class="docs-code">
+      <code>&lt;Cu::AvatarWithText
+  @initials="JD"
+  @name="Jane Doe"
+  @sub="jane@example.com"
+/&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Avatar group --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Avatar group</h2>
+    <p class="docs-section-description">Overlapping set of avatars for team/member displays.</p>
+    <div class="docs-canvas">
+      <div class="avatar-group">
+        <Cu::Avatar @initials="JD" @color="grape" />
+        <Cu::Avatar @initials="MK" @color="indigo" />
+        <Cu::Avatar @initials="AL" @color="green" />
+        <Cu::Avatar @initials="+2" @color="grey" />
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;div class="avatar-group"&gt;
+  &lt;Cu::Avatar @initials="JD" /&gt;
+  &lt;Cu::Avatar @initials="MK" @color="indigo" /&gt;
+  &lt;Cu::Avatar @initials="+2" @color="grey" /&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+</div>

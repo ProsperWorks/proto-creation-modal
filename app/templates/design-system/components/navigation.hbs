@@ -1,0 +1,84 @@
+{{page-title "Navigation — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Navigation</h1>
+    <p class="docs-page-description">
+      Navigation patterns: sidebar nav, tab nav, breadcrumb, and top bar.
+    </p>
+  </header>
+
+  {{!-- Sidebar nav --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Sidebar navigation</h2>
+    <div class="docs-canvas" style="padding: 0; overflow: hidden; background: #fff;">
+      <nav class="sidebar-nav" style="width: 200px; background: #fff; border-right: 1px solid #dddcdf; padding: 12px;">
+        <div class="sidebar-nav-section">Main</div>
+        <a class="sidebar-nav-item is-active" href="#">Contacts</a>
+        <a class="sidebar-nav-item" href="#">Companies</a>
+        <a class="sidebar-nav-item" href="#">Deals</a>
+        <div class="sidebar-nav-divider"></div>
+        <div class="sidebar-nav-section">Settings</div>
+        <a class="sidebar-nav-item" href="#">Team</a>
+        <a class="sidebar-nav-item is-disabled" href="#">Billing</a>
+      </nav>
+    </div>
+  </div>
+
+  {{!-- Tab nav --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Tab navigation</h2>
+    <div class="docs-canvas" style="padding: 0; flex-direction: column; align-items: stretch;">
+      <nav class="tab-nav">
+        <a class="tab-nav-item is-active" href="#">Overview</a>
+        <a class="tab-nav-item" href="#">
+          Activity
+          <span class="tab-badge">4</span>
+        </a>
+        <a class="tab-nav-item" href="#">Files</a>
+        <a class="tab-nav-item is-disabled" href="#">Integrations</a>
+      </nav>
+      <div style="padding: 20px; font-size: 14px; color: #5f5965;">Tab panel content goes here.</div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;nav class="tab-nav"&gt;
+  &lt;a class="tab-nav-item is-active" href="#"&gt;Overview&lt;/a&gt;
+  &lt;a class="tab-nav-item" href="#"&gt;Activity&lt;/a&gt;
+&lt;/nav&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Breadcrumb --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Breadcrumb</h2>
+    <div class="docs-canvas">
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <span class="breadcrumb-item"><a href="#">Contacts</a></span>
+        <span class="breadcrumb-item"><a href="#">Acme Corp</a></span>
+        <span class="breadcrumb-item">Jane Doe</span>
+      </nav>
+    </div>
+    <div class="docs-code">
+      <code>&lt;nav class="breadcrumb"&gt;
+  &lt;span class="breadcrumb-item"&gt;&lt;a href="#"&gt;Contacts&lt;/a&gt;&lt;/span&gt;
+  &lt;span class="breadcrumb-item"&gt;Jane Doe&lt;/span&gt;
+&lt;/nav&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Top bar --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Top bar</h2>
+    <div class="docs-canvas" style="padding: 0; overflow: hidden;">
+      <header class="topbar" style="width: 100%;">
+        <a href="#" class="topbar-brand">
+          <img class="proto-logo" src="/logo.svg" alt="Logo" />
+        </a>
+        <div class="topbar-actions">
+          <input type="text" class="form-control form-control-sm" placeholder="Search…" style="width: 200px;" />
+          <Cu::Avatar @initials="JD" @size="sm" />
+        </div>
+      </header>
+    </div>
+  </div>
+</div>

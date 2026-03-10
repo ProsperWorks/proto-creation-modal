@@ -1,0 +1,185 @@
+// ============================================================
+// Copper Design System — Button Component
+// ============================================================
+
+@use '../variables' as *;
+
+// ------------------------------------------------------------
+// Base button
+// Shared structure for all button variants
+// ------------------------------------------------------------
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $scale-2;
+
+  padding: 0 $scale-3;
+  height: $scale-7;   // 32px — medium
+
+  font-family: $font-family-base;
+  font-size: $font-size-2;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  white-space: nowrap;
+
+  border: $border-width solid transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: $shadow-focus;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  // Icon-only button: square, no horizontal padding, larger corner radius
+  &.btn-icon-only {
+    width: $scale-7;      // 32px — medium
+    padding: 0;
+    border-radius: $radius-lg;  // 8px for medium icon button
+  }
+
+  // Size modifiers
+  &.btn-sm {
+    height: $scale-6;  // 24px
+    padding: 0 $scale-2;
+    font-size: $font-size-1;
+    gap: $scale-1;
+
+    &.btn-icon-only {
+      width: $scale-6;          // 24px
+      border-radius: $radius-md;  // 6px for small icon button
+    }
+  }
+
+  &.btn-lg {
+    height: $scale-8;  // 40px
+    padding: 0 $scale-4;
+    font-size: $font-size-3;
+
+    &.btn-icon-only {
+      width: $scale-8;    // 40px
+      border-radius: 10px;  // large icon button (proportional to 40px height)
+    }
+  }
+}
+
+// ------------------------------------------------------------
+// Primary — filled brand color, white text
+// ------------------------------------------------------------
+
+.btn-primary {
+  background-color: $grape-purple;
+  border-color: $grape-purple;
+  color: $white;
+
+  &:hover {
+    background-color: $grape-6;
+    border-color: $grape-6;
+  }
+
+  &:active {
+    background-color: $black-3;
+    border-color: $black-3;
+  }
+}
+
+// ------------------------------------------------------------
+// Secondary — outlined with brand border
+// ------------------------------------------------------------
+
+.btn-secondary {
+  background-color: $white;
+  border-color: $black-3;
+  color: $black-3;
+
+  &:hover {
+    background-color: $grape-0;
+    border-color: $black-3;
+  }
+
+  &:active {
+    background-color: $grape-3;
+  }
+}
+
+// ------------------------------------------------------------
+// Ghost — no background, no border
+// ------------------------------------------------------------
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: $color-text-primary;
+
+  &:hover {
+    background-color: $grey-3;
+  }
+
+  &:active {
+    background-color: $grey-4;
+  }
+}
+
+// ------------------------------------------------------------
+// Destructive — red, for dangerous actions
+// ------------------------------------------------------------
+
+.btn-destructive {
+  background-color: $red-7;
+  border-color: $red-7;
+  color: $white;
+
+  &:hover {
+    background-color: #b91c1c;
+    border-color: #b91c1c;
+  }
+
+  &:active {
+    background-color: #991b1b;
+  }
+}
+
+// ------------------------------------------------------------
+// Link button — looks like a text link
+// ------------------------------------------------------------
+
+.btn-link {
+  background-color: transparent;
+  border-color: transparent;
+  color: $color-text-link;
+  padding-left: 0;
+  padding-right: 0;
+  height: auto;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ------------------------------------------------------------
+// Button group — horizontal set of connected buttons
+// ------------------------------------------------------------
+
+.btn-group {
+  display: inline-flex;
+
+  .btn {
+    border-radius: 0;
+
+    &:first-child { border-radius: $radius-md 0 0 $radius-md; }
+    &:last-child  { border-radius: 0 $radius-md $radius-md 0; }
+    &:not(:last-child) { border-right-width: 0; }
+
+    &:focus-visible { position: relative; z-index: 1; }
+  }
+}

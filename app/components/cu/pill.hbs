@@ -1,0 +1,48 @@
+{{!--
+  cu/pill — Person/entity chip: avatar + name, optionally dismissible
+  Mirrors Figma "Pill" component (node 9675:3373)
+
+  @arg src         {string}   Avatar image URL
+  @arg initials    {string}   1–2 char initials for avatar fallback
+  @arg name        {string}   Display label text
+  @arg color       {string}   Avatar color: 'grape' | 'indigo' (default) | 'green' | 'red' | 'grey'
+  @arg size        {string}   'default' (32px) | 'sm' (24px) | 'xs' (20px)
+  @arg dismissible {boolean}  Show the remove/close button
+  @arg onDismiss   {action}   Fired when the dismiss button is clicked
+
+  Usage:
+    <Cu::Pill @initials="JD" @name="Jane Doe" />
+    <Cu::Pill @src="/avatar.jpg" @name="Mark Kim" @dismissible={{true}} @onDismiss={{this.remove}} />
+    <Cu::Pill @initials="AL" @name="Ava Lee" @size="sm" @color="green" />
+--}}
+
+<span
+  class={{concat
+    "pill"
+    (if (eq @size "sm") " pill-sm")
+    (if (eq @size "xs") " pill-xs")
+    (if @class (concat " " @class))
+  }}
+  ...attributes
+>
+  <Cu::Avatar
+    @src={{@src}}
+    @initials={{@initials}}
+    @name={{@name}}
+    @color={{or @color "indigo"}}
+    @size={{if (eq @size "xs") "2xs" (if (eq @size "sm") "xs" "sm")}}
+  />
+
+  <span class="pill-label">{{@name}}</span>
+
+  {{#if @dismissible}}
+    <button
+      type="button"
+      class="pill-dismiss"
+      aria-label="Remove {{@name}}"
+      {{on "click" this.handleDismiss}}
+    >
+      <Cu::Icon @name="close" @size={{3}} />
+    </button>
+  {{/if}}
+</span>

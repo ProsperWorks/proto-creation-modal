@@ -1,0 +1,238 @@
+// ============================================================
+// Copper Design System — Table Component
+// Data table with sortable headers, multiple cell types
+// ============================================================
+
+@use '../variables' as *;
+
+// ------------------------------------------------------------
+// Table wrapper — scroll container
+// ------------------------------------------------------------
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  background-color: $white;
+}
+
+// ------------------------------------------------------------
+// Base table
+// ------------------------------------------------------------
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-2;
+
+  // All cells share base padding and border
+  th,
+  td {
+    padding: 0 $scale-4;
+    height: 40px;
+    vertical-align: middle;
+    border-bottom: $border-width solid $grey-3;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  // Last row has no border
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+// ------------------------------------------------------------
+// Table header
+// ------------------------------------------------------------
+
+.table thead th {
+  height: 40px;
+  background-color: $grape-3;
+  font-size: $font-size-2;
+  font-weight: $font-weight-regular;
+  color: $grape-6;
+  border-bottom: none;
+  user-select: none;
+
+  // Sortable header
+  &.table-col-sortable {
+    cursor: pointer;
+
+    &:hover {
+      background-color: $grape-4;
+      color: $grape-6;
+    }
+
+    .sort-icon {
+      display: inline-flex;
+      align-items: center;
+      margin-left: $scale-1;
+      opacity: 0.4;
+    }
+
+    &.sort-asc .sort-icon,
+    &.sort-desc .sort-icon {
+      opacity: 1;
+      color: $grape-purple;
+    }
+  }
+
+  // Drag handle column
+  &.table-col-drag {
+    width: 32px;
+    padding: 0 $scale-2;
+    color: $color-text-tertiary;
+    cursor: grab;
+  }
+
+  // Checkbox column
+  &.table-col-select {
+    width: 48px;
+    padding: 0 $scale-3;
+  }
+
+  // Action column (right-aligned)
+  &.table-col-actions {
+    text-align: right;
+  }
+}
+
+// ------------------------------------------------------------
+// Table body rows
+// ------------------------------------------------------------
+
+.table tbody tr {
+  background-color: $white;
+
+  &:hover td {
+    background-color: $grape-0;
+  }
+
+  &.is-selected td {
+    background-color: $grape-0;
+  }
+
+  &.is-focused td {
+    background-color: $grape-0;
+    box-shadow: inset 3px 0 0 $grape-purple;
+  }
+
+  // Disabled row
+  &.is-disabled td {
+    color: $color-text-disabled;
+    cursor: not-allowed;
+  }
+}
+
+// ------------------------------------------------------------
+// Cell type variations (mirrors Figma cell types)
+// ------------------------------------------------------------
+
+// Plain text cell
+.table-cell-text {
+  color: $color-text-primary;
+}
+
+// Icon + text cell — icon on the left of the text
+.table-cell-icon-text {
+  display: flex;
+  align-items: center;
+  gap: $scale-2;
+
+  .cell-icon {
+    width: 16px;
+    height: 16px;
+    color: $color-text-tertiary;
+    flex-shrink: 0;
+  }
+}
+
+// Avi (avatar) cell
+.table-cell-avi {
+  display: flex;
+  align-items: center;
+  gap: $scale-2;
+}
+
+// Contact pill — avatar + name in a rounded pill
+.table-cell-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: $scale-1;
+  padding: 2px $scale-2 2px 2px;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-full;
+  background-color: $white;
+  font-size: $font-size-1;
+  font-weight: $font-weight-medium;
+}
+
+// Hyperlink cell
+.table-cell-link {
+  color: $color-text-link;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Checkbox select cell — centered
+.table-cell-select {
+  width: 48px;
+  padding: 0 $scale-3;
+  text-align: center;
+}
+
+// Drag handle cell
+.table-cell-drag {
+  width: 32px;
+  padding: 0 $scale-2;
+  color: $color-text-tertiary;
+  cursor: grab;
+
+  &:active { cursor: grabbing; }
+}
+
+// Action cell — icon buttons on row hover
+.table-cell-actions {
+  text-align: right;
+
+  .table-action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: $scale-1;
+    opacity: 0;
+  }
+}
+
+.table tbody tr:hover .table-cell-actions .table-action-group,
+.table tbody tr.is-focused .table-cell-actions .table-action-group {
+  opacity: 1;
+}
+
+// ------------------------------------------------------------
+// Table pagination
+// ------------------------------------------------------------
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $scale-3 $scale-4;
+  border-top: $border-width solid $grey-3;
+  background-color: $white;
+  border-radius: 0 0 $radius-lg $radius-lg;
+
+  .table-footer-info {
+    font-size: $font-size-1;
+    color: $color-text-secondary;
+  }
+
+  .table-footer-pagination {
+    display: flex;
+    align-items: center;
+    gap: $scale-2;
+  }
+}

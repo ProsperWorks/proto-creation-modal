@@ -1,0 +1,135 @@
+{{page-title "Shadows — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Shadows</h1>
+    <p class="docs-page-description">
+      Five elevation levels define depth across the UI, each with a 1px border ring
+      plus progressively larger drop shadows. Use <code class="docs-inline-code">$shadow-elevation-*</code>
+      tokens — never write shadow values inline.
+    </p>
+  </header>
+
+  {{!-- Elevation scale --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Elevation scale</h2>
+    <p class="docs-section-description">Every shadow combines a hairline ring at 5% opacity with a lift shadow. Higher elevations add a larger ambient layer.</p>
+
+    <div class="shadow-tile-row">
+      <div class="shadow-tile">
+        <div class="shadow-tile-card" style="box-shadow: 0 0 0 1px rgba(25,9,47,0.05), 0 2px 2px 0 rgba(25,9,47,0.10);"></div>
+        <div class="shadow-tile-name">Elevation 1</div>
+        <div class="shadow-tile-token">$shadow-elevation-1</div>
+        <div class="shadow-tile-desc">Table rows, subtle card borders</div>
+      </div>
+      <div class="shadow-tile">
+        <div class="shadow-tile-card" style="box-shadow: 0 0 0 1px rgba(25,9,47,0.05), 0 2px 3px 0 rgba(25,9,47,0.05), 0 6px 7px -2px rgba(25,9,47,0.10);"></div>
+        <div class="shadow-tile-name">Elevation 2</div>
+        <div class="shadow-tile-token">$shadow-elevation-2</div>
+        <div class="shadow-tile-desc">Dropdowns, tooltips, toasts</div>
+      </div>
+      <div class="shadow-tile">
+        <div class="shadow-tile-card" style="box-shadow: 0 0 0 1px rgba(25,9,47,0.05), 0 3px 4px 0 rgba(25,9,47,0.05), 0 12px 14px -3px rgba(25,9,47,0.10);"></div>
+        <div class="shadow-tile-name">Elevation 3</div>
+        <div class="shadow-tile-token">$shadow-elevation-3</div>
+        <div class="shadow-tile-desc">Modals, dialogs</div>
+      </div>
+      <div class="shadow-tile">
+        <div class="shadow-tile-card" style="box-shadow: 0 0 0 1px rgba(25,9,47,0.05), 0 6px 8px 0 rgba(25,9,47,0.05), 0 20px 28px -4px rgba(25,9,47,0.08);"></div>
+        <div class="shadow-tile-name">Elevation 4</div>
+        <div class="shadow-tile-token">$shadow-elevation-4</div>
+        <div class="shadow-tile-desc">Elevated panels, command palette</div>
+      </div>
+      <div class="shadow-tile">
+        <div class="shadow-tile-card" style="box-shadow: 0 0 0 1px rgba(25,9,47,0.05), 0 12px 14px 0 rgba(25,9,47,0.05), 0 42px 48px -6px rgba(25,9,47,0.08);"></div>
+        <div class="shadow-tile-name">Elevation 5</div>
+        <div class="shadow-tile-token">$shadow-elevation-5</div>
+        <div class="shadow-tile-desc">Full-screen overlays, drag previews</div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Focus rings --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Focus rings</h2>
+    <p class="docs-section-description">Applied to all interactive elements on keyboard focus. The error variant matches the input error state.</p>
+
+    <div class="docs-canvas" style="gap: 40px;">
+      <div class="shadow-focus-swatch">
+        <div class="shadow-focus-element" style="box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(59,22,106,0.16);">
+          Focus
+        </div>
+        <div class="shadow-focus-token">$shadow-focus</div>
+      </div>
+      <div class="shadow-focus-swatch">
+        <div class="shadow-focus-element" style="box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(220,38,38,0.30); border-color: #dc2626;">
+          Error focus
+        </div>
+        <div class="shadow-focus-token">$shadow-focus-error</div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Token reference --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Token reference</h2>
+    <table class="docs-prop-table">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Usage</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="prop-name">$shadow-elevation-1</td>
+          <td>Table rows, subtle card borders</td>
+          <td class="prop-default">ring + 2px lift</td>
+        </tr>
+        <tr>
+          <td class="prop-name">$shadow-elevation-2</td>
+          <td>Dropdowns, tooltips, popovers, toasts</td>
+          <td class="prop-default">ring + 3px + 7px</td>
+        </tr>
+        <tr>
+          <td class="prop-name">$shadow-elevation-3</td>
+          <td>Modals, dialogs</td>
+          <td class="prop-default">ring + 4px + 14px</td>
+        </tr>
+        <tr>
+          <td class="prop-name">$shadow-elevation-4</td>
+          <td>Elevated panels, command palette</td>
+          <td class="prop-default">ring + 8px + 28px</td>
+        </tr>
+        <tr>
+          <td class="prop-name">$shadow-elevation-5</td>
+          <td>Full-screen overlays, drag previews</td>
+          <td class="prop-default">ring + 14px + 48px</td>
+        </tr>
+        <tr>
+          <td class="prop-name">$shadow-focus</td>
+          <td>Keyboard focus ring (all interactive elements)</td>
+          <td class="prop-default">2px white + 4px brand@16%</td>
+        </tr>
+        <tr>
+          <td class="prop-name">$shadow-focus-error</td>
+          <td>Keyboard focus on error-state inputs</td>
+          <td class="prop-default">2px white + 4px red@30%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="docs-code">
+      <code>// Elevation
+.card       { box-shadow: $shadow-elevation-2; }
+.modal      { box-shadow: $shadow-elevation-3; }
+
+// Focus ring — applied via button/input base styles
+&:focus-visible { box-shadow: $shadow-focus; }
+
+// Error focus — applied conditionally
+&.is-error:focus { box-shadow: $shadow-focus-error; }</code>
+    </div>
+  </div>
+</div>

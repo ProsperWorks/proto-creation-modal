@@ -1,0 +1,949 @@
+{{page-title "Icons — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Icons</h1>
+    <p class="docs-page-description">
+      199 SVG icons from Alloy Design System V2.1. All icons are inline SVGs — color and size
+      are fully controllable via the <code class="docs-inline-code">@color</code> and
+      <code class="docs-inline-code">@size</code> args.
+    </p>
+  </header>
+
+  {{!-- Usage --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Usage</h2>
+    <p class="docs-section-description">
+      Pass a kebab-case icon name matching the filename (e.g. <code class="docs-inline-code">Search.svg</code>
+      → <code class="docs-inline-code">"search"</code>).
+    </p>
+    <div class="docs-code">
+      <code>{{!-- Default: size 4 (16px), color black-3 --}}
+&lt;Cu::Icon @name="search" /&gt;
+
+{{!-- Custom size and color --}}
+&lt;Cu::Icon @name="add-circle" @size={{5}} @color="grape-purple" /&gt;
+&lt;Cu::Icon @name="checkmark-circle-filled" @size={{6}} @color="green-7" /&gt;
+&lt;Cu::Icon @name="alert-filled" @size={{4}} @color="red-7" /&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Props table --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Component API</h2>
+    <table class="docs-prop-table">
+      <thead>
+        <tr>
+          <th>Arg</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="prop-name">@name</td>
+          <td class="prop-type">string</td>
+          <td class="prop-default">—</td>
+          <td>Kebab-case icon ID (see grid below)</td>
+        </tr>
+        <tr>
+          <td class="prop-name">@size</td>
+          <td class="prop-type">3 | 4 | 5 | 6 | 8</td>
+          <td class="prop-default">4</td>
+          <td>Scale step → 12px, 16px, 20px, 24px, 40px</td>
+        </tr>
+        <tr>
+          <td class="prop-name">@color</td>
+          <td class="prop-type">string</td>
+          <td class="prop-default">black-3</td>
+          <td>Design token name (see color reference below)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  {{!-- Size scale --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Sizes</h2>
+    <p class="docs-section-description">Five size steps from the spacing scale.</p>
+    <div class="docs-canvas">
+      <div class="icon-size-row">
+        <Cu::Icon @name="search" @size={{3}} />
+        <span class="icon-size-label">@size={{3}} — 12px</span>
+      </div>
+      <div class="icon-size-row">
+        <Cu::Icon @name="search" @size={{4}} />
+        <span class="icon-size-label">@size={{4}} — 16px (default)</span>
+      </div>
+      <div class="icon-size-row">
+        <Cu::Icon @name="search" @size={{5}} />
+        <span class="icon-size-label">@size={{5}} — 20px</span>
+      </div>
+      <div class="icon-size-row">
+        <Cu::Icon @name="search" @size={{6}} />
+        <span class="icon-size-label">@size={{6}} — 24px</span>
+      </div>
+      <div class="icon-size-row">
+        <Cu::Icon @name="search" @size={{8}} />
+        <span class="icon-size-label">@size={{8}} — 40px</span>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Color variants --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Colors</h2>
+    <p class="docs-section-description">Pass any design token name as <code class="docs-inline-code">@color</code>.</p>
+    <div class="docs-canvas">
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="black-3" />
+        <span class="icon-color-label">black-3</span>
+      </div>
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="black-2" />
+        <span class="icon-color-label">black-2</span>
+      </div>
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="black-1" />
+        <span class="icon-color-label">black-1</span>
+      </div>
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="grey-5" />
+        <span class="icon-color-label">grey-5</span>
+      </div>
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="grape-purple" />
+        <span class="icon-color-label">grape-purple</span>
+      </div>
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="green-7" />
+        <span class="icon-color-label">green-7</span>
+      </div>
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="red-7" />
+        <span class="icon-color-label">red-7</span>
+      </div>
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="yellow-7" />
+        <span class="icon-color-label">yellow-7</span>
+      </div>
+      <div class="icon-color-item">
+        <Cu::Icon @name="star" @size={{5}} @color="indigo-5" />
+        <span class="icon-color-label">indigo-5</span>
+      </div>
+      <div class="docs-canvas docs-canvas-dark" style="margin: 0; padding: 12px 16px; border-radius: 6px;">
+        <div class="icon-color-item">
+          <Cu::Icon @name="star" @size={{5}} @color="white" />
+          <span class="icon-color-label" style="color: #f1f1f1;">white</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Full icon grid --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">All icons</h2>
+    <p class="docs-section-description">
+      Hover to reveal the icon ID. Use that string as the <code class="docs-inline-code">@name</code> arg.
+    </p>
+    <div class="icon-grid">
+      <div class="icon-grid-item">
+        <Cu::Icon @name="ai" @size={{5}} />
+        <span class="icon-grid-name">ai</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="activity" @size={{5}} />
+        <span class="icon-grid-name">activity</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="add-circle" @size={{5}} />
+        <span class="icon-grid-name">add-circle</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="add-comment" @size={{5}} />
+        <span class="icon-grid-name">add-comment</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="add-reaction" @size={{5}} />
+        <span class="icon-grid-name">add-reaction</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="add-square" @size={{5}} />
+        <span class="icon-grid-name">add-square</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="alarm" @size={{5}} />
+        <span class="icon-grid-name">alarm</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="alert" @size={{5}} />
+        <span class="icon-grid-name">alert</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="alert-filled" @size={{5}} />
+        <span class="icon-grid-name">alert-filled</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="arrow-down" @size={{5}} />
+        <span class="icon-grid-name">arrow-down</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="arrow-fast" @size={{5}} />
+        <span class="icon-grid-name">arrow-fast</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="arrow-left" @size={{5}} />
+        <span class="icon-grid-name">arrow-left</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="arrow-right" @size={{5}} />
+        <span class="icon-grid-name">arrow-right</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="arrow-up" @size={{5}} />
+        <span class="icon-grid-name">arrow-up</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="arrow-up-down" @size={{5}} />
+        <span class="icon-grid-name">arrow-up-down</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="arrows" @size={{5}} />
+        <span class="icon-grid-name">arrows</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="at-mention" @size={{5}} />
+        <span class="icon-grid-name">at-mention</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="attachment" @size={{5}} />
+        <span class="icon-grid-name">attachment</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="bills" @size={{5}} />
+        <span class="icon-grid-name">bills</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="blockquote" @size={{5}} />
+        <span class="icon-grid-name">blockquote</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="board-view" @size={{5}} />
+        <span class="icon-grid-name">board-view</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="bold" @size={{5}} />
+        <span class="icon-grid-name">bold</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="bookmark" @size={{5}} />
+        <span class="icon-grid-name">bookmark</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="bookmarked" @size={{5}} />
+        <span class="icon-grid-name">bookmarked</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="bow-arrow" @size={{5}} />
+        <span class="icon-grid-name">bow-arrow</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="briefcase" @size={{5}} />
+        <span class="icon-grid-name">briefcase</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="building" @size={{5}} />
+        <span class="icon-grid-name">building</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="bulb" @size={{5}} />
+        <span class="icon-grid-name">bulb</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="bullet-point-list" @size={{5}} />
+        <span class="icon-grid-name">bullet-point-list</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="calendar" @size={{5}} />
+        <span class="icon-grid-name">calendar</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="camera" @size={{5}} />
+        <span class="icon-grid-name">camera</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="camera-roll" @size={{5}} />
+        <span class="icon-grid-name">camera-roll</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="check" @size={{5}} />
+        <span class="icon-grid-name">check</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="checkbox" @size={{5}} />
+        <span class="icon-grid-name">checkbox</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="checklist-item" @size={{5}} />
+        <span class="icon-grid-name">checklist-item</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="checkmark-circle" @size={{5}} />
+        <span class="icon-grid-name">checkmark-circle</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="checkmark-circle-filled" @size={{5}} />
+        <span class="icon-grid-name">checkmark-circle-filled</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="chevron-down" @size={{5}} />
+        <span class="icon-grid-name">chevron-down</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="chevron-left" @size={{5}} />
+        <span class="icon-grid-name">chevron-left</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="chevron-right" @size={{5}} />
+        <span class="icon-grid-name">chevron-right</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="chevron-up" @size={{5}} />
+        <span class="icon-grid-name">chevron-up</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="clear-formatting" @size={{5}} />
+        <span class="icon-grid-name">clear-formatting</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="clock" @size={{5}} />
+        <span class="icon-grid-name">clock</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="clock-backward" @size={{5}} />
+        <span class="icon-grid-name">clock-backward</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="close" @size={{5}} />
+        <span class="icon-grid-name">close</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="close-circle" @size={{5}} />
+        <span class="icon-grid-name">close-circle</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="close-circle-filled" @size={{5}} />
+        <span class="icon-grid-name">close-circle-filled</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="collapse" @size={{5}} />
+        <span class="icon-grid-name">collapse</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="columns" @size={{5}} />
+        <span class="icon-grid-name">columns</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="comment" @size={{5}} />
+        <span class="icon-grid-name">comment</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="company" @size={{5}} />
+        <span class="icon-grid-name">company</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="computer" @size={{5}} />
+        <span class="icon-grid-name">computer</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="connect" @size={{5}} />
+        <span class="icon-grid-name">connect</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="copy" @size={{5}} />
+        <span class="icon-grid-name">copy</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="create-note" @size={{5}} />
+        <span class="icon-grid-name">create-note</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="credit-card" @size={{5}} />
+        <span class="icon-grid-name">credit-card</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="cursor-click" @size={{5}} />
+        <span class="icon-grid-name">cursor-click</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="database" @size={{5}} />
+        <span class="icon-grid-name">database</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="default-list" @size={{5}} />
+        <span class="icon-grid-name">default-list</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="document" @size={{5}} />
+        <span class="icon-grid-name">document</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="document-filled" @size={{5}} />
+        <span class="icon-grid-name">document-filled</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="document-secure" @size={{5}} />
+        <span class="icon-grid-name">document-secure</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="documents" @size={{5}} />
+        <span class="icon-grid-name">documents</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="dollar" @size={{5}} />
+        <span class="icon-grid-name">dollar</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="dot" @size={{5}} />
+        <span class="icon-grid-name">dot</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="download" @size={{5}} />
+        <span class="icon-grid-name">download</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="drag-drop" @size={{5}} />
+        <span class="icon-grid-name">drag-drop</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="dropdown-carrot" @size={{5}} />
+        <span class="icon-grid-name">dropdown-carrot</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="dropdown-carrot-expanded" @size={{5}} />
+        <span class="icon-grid-name">dropdown-carrot-expanded</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="dropdown-circle" @size={{5}} />
+        <span class="icon-grid-name">dropdown-circle</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="duplicate" @size={{5}} />
+        <span class="icon-grid-name">duplicate</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="edit" @size={{5}} />
+        <span class="icon-grid-name">edit</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="email" @size={{5}} />
+        <span class="icon-grid-name">email</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="email-automation" @size={{5}} />
+        <span class="icon-grid-name">email-automation</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="email-open" @size={{5}} />
+        <span class="icon-grid-name">email-open</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="emoji" @size={{5}} />
+        <span class="icon-grid-name">emoji</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="event-calendar" @size={{5}} />
+        <span class="icon-grid-name">event-calendar</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="expand" @size={{5}} />
+        <span class="icon-grid-name">expand</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="eye" @size={{5}} />
+        <span class="icon-grid-name">eye</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="eye-hidden" @size={{5}} />
+        <span class="icon-grid-name">eye-hidden</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="feed" @size={{5}} />
+        <span class="icon-grid-name">feed</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="feed-1" @size={{5}} />
+        <span class="icon-grid-name">feed-1</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="filter" @size={{5}} />
+        <span class="icon-grid-name">filter</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="flag" @size={{5}} />
+        <span class="icon-grid-name">flag</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="flash-light" @size={{5}} />
+        <span class="icon-grid-name">flash-light</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="form" @size={{5}} />
+        <span class="icon-grid-name">form</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="generic-text" @size={{5}} />
+        <span class="icon-grid-name">generic-text</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="gmail" @size={{5}} />
+        <span class="icon-grid-name">gmail</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="google-calendar" @size={{5}} />
+        <span class="icon-grid-name">google-calendar</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="google-drive" @size={{5}} />
+        <span class="icon-grid-name">google-drive</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="google-editors" @size={{5}} />
+        <span class="icon-grid-name">google-editors</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="google-map" @size={{5}} />
+        <span class="icon-grid-name">google-map</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="google-suite" @size={{5}} />
+        <span class="icon-grid-name">google-suite</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="hand-coins" @size={{5}} />
+        <span class="icon-grid-name">hand-coins</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="hand-point" @size={{5}} />
+        <span class="icon-grid-name">hand-point</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="hands" @size={{5}} />
+        <span class="icon-grid-name">hands</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="hashtag" @size={{5}} />
+        <span class="icon-grid-name">hashtag</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="headphones" @size={{5}} />
+        <span class="icon-grid-name">headphones</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="heart" @size={{5}} />
+        <span class="icon-grid-name">heart</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="home" @size={{5}} />
+        <span class="icon-grid-name">home</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="horizontal-chart" @size={{5}} />
+        <span class="icon-grid-name">horizontal-chart</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="image" @size={{5}} />
+        <span class="icon-grid-name">image</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="info" @size={{5}} />
+        <span class="icon-grid-name">info</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="info-filled" @size={{5}} />
+        <span class="icon-grid-name">info-filled</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="inquiry-message" @size={{5}} />
+        <span class="icon-grid-name">inquiry-message</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="integration" @size={{5}} />
+        <span class="icon-grid-name">integration</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="integrations" @size={{5}} />
+        <span class="icon-grid-name">integrations</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="italic" @size={{5}} />
+        <span class="icon-grid-name">italic</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="launch" @size={{5}} />
+        <span class="icon-grid-name">launch</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="leads" @size={{5}} />
+        <span class="icon-grid-name">leads</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="lightning-bolt" @size={{5}} />
+        <span class="icon-grid-name">lightning-bolt</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="line-chart" @size={{5}} />
+        <span class="icon-grid-name">line-chart</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="link" @size={{5}} />
+        <span class="icon-grid-name">link</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="list-indent-decrease" @size={{5}} />
+        <span class="icon-grid-name">list-indent-decrease</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="list-indent-increase" @size={{5}} />
+        <span class="icon-grid-name">list-indent-increase</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="location" @size={{5}} />
+        <span class="icon-grid-name">location</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="location-marker" @size={{5}} />
+        <span class="icon-grid-name">location-marker</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="lock" @size={{5}} />
+        <span class="icon-grid-name">lock</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="menu-mobile" @size={{5}} />
+        <span class="icon-grid-name">menu-mobile</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="menu-web" @size={{5}} />
+        <span class="icon-grid-name">menu-web</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="merge" @size={{5}} />
+        <span class="icon-grid-name">merge</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="merge-field" @size={{5}} />
+        <span class="icon-grid-name">merge-field</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="messages" @size={{5}} />
+        <span class="icon-grid-name">messages</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="microphone" @size={{5}} />
+        <span class="icon-grid-name">microphone</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="minimize" @size={{5}} />
+        <span class="icon-grid-name">minimize</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="mobile" @size={{5}} />
+        <span class="icon-grid-name">mobile</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="navigate" @size={{5}} />
+        <span class="icon-grid-name">navigate</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="no-email" @size={{5}} />
+        <span class="icon-grid-name">no-email</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="note" @size={{5}} />
+        <span class="icon-grid-name">note</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="notification-bell" @size={{5}} />
+        <span class="icon-grid-name">notification-bell</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="num-list" @size={{5}} />
+        <span class="icon-grid-name">num-list</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="overflow-horizontal" @size={{5}} />
+        <span class="icon-grid-name">overflow-horizontal</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="overflow-vertical" @size={{5}} />
+        <span class="icon-grid-name">overflow-vertical</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="palette" @size={{5}} />
+        <span class="icon-grid-name">palette</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="pencil-ruler" @size={{5}} />
+        <span class="icon-grid-name">pencil-ruler</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="people" @size={{5}} />
+        <span class="icon-grid-name">people</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="percentage" @size={{5}} />
+        <span class="icon-grid-name">percentage</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="person" @size={{5}} />
+        <span class="icon-grid-name">person</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="person-circle" @size={{5}} />
+        <span class="icon-grid-name">person-circle</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="person-follow" @size={{5}} />
+        <span class="icon-grid-name">person-follow</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="person-followed" @size={{5}} />
+        <span class="icon-grid-name">person-followed</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="person-heart" @size={{5}} />
+        <span class="icon-grid-name">person-heart</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="person-unfollow" @size={{5}} />
+        <span class="icon-grid-name">person-unfollow</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="phone" @size={{5}} />
+        <span class="icon-grid-name">phone</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="pie-chart" @size={{5}} />
+        <span class="icon-grid-name">pie-chart</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="pin" @size={{5}} />
+        <span class="icon-grid-name">pin</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="pinned" @size={{5}} />
+        <span class="icon-grid-name">pinned</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="pipeline" @size={{5}} />
+        <span class="icon-grid-name">pipeline</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="pipeline-report" @size={{5}} />
+        <span class="icon-grid-name">pipeline-report</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="plant" @size={{5}} />
+        <span class="icon-grid-name">plant</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="play" @size={{5}} />
+        <span class="icon-grid-name">play</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="plus" @size={{5}} />
+        <span class="icon-grid-name">plus</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="presentation" @size={{5}} />
+        <span class="icon-grid-name">presentation</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="processing" @size={{5}} />
+        <span class="icon-grid-name">processing</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="project" @size={{5}} />
+        <span class="icon-grid-name">project</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="remove" @size={{5}} />
+        <span class="icon-grid-name">remove</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="remove-square" @size={{5}} />
+        <span class="icon-grid-name">remove-square</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="reply" @size={{5}} />
+        <span class="icon-grid-name">reply</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="reply-all" @size={{5}} />
+        <span class="icon-grid-name">reply-all</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="reply-to-commment" @size={{5}} />
+        <span class="icon-grid-name">reply-to-commment</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="reply-to-email" @size={{5}} />
+        <span class="icon-grid-name">reply-to-email</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="report" @size={{5}} />
+        <span class="icon-grid-name">report</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="resize-img-resize-tool" @size={{5}} />
+        <span class="icon-grid-name">resize-img-resize-tool</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="rules" @size={{5}} />
+        <span class="icon-grid-name">rules</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="search" @size={{5}} />
+        <span class="icon-grid-name">search</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="security-check" @size={{5}} />
+        <span class="icon-grid-name">security-check</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="send" @size={{5}} />
+        <span class="icon-grid-name">send</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="send-alt" @size={{5}} />
+        <span class="icon-grid-name">send-alt</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="settings" @size={{5}} />
+        <span class="icon-grid-name">settings</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="settings-alt" @size={{5}} />
+        <span class="icon-grid-name">settings-alt</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="share" @size={{5}} />
+        <span class="icon-grid-name">share</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="shopping-cart" @size={{5}} />
+        <span class="icon-grid-name">shopping-cart</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="snooze-bell" @size={{5}} />
+        <span class="icon-grid-name">snooze-bell</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="sort" @size={{5}} />
+        <span class="icon-grid-name">sort</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="sort-mobile-only" @size={{5}} />
+        <span class="icon-grid-name">sort-mobile-only</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="star" @size={{5}} />
+        <span class="icon-grid-name">star</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="subtasks" @size={{5}} />
+        <span class="icon-grid-name">subtasks</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="subtasks-alt" @size={{5}} />
+        <span class="icon-grid-name">subtasks-alt</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="sync" @size={{5}} />
+        <span class="icon-grid-name">sync</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="tag" @size={{5}} />
+        <span class="icon-grid-name">tag</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="task" @size={{5}} />
+        <span class="icon-grid-name">task</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="task-automation" @size={{5}} />
+        <span class="icon-grid-name">task-automation</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="templates" @size={{5}} />
+        <span class="icon-grid-name">templates</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="text" @size={{5}} />
+        <span class="icon-grid-name">text</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="text-al-text-tool" @size={{5}} />
+        <span class="icon-grid-name">text-al-text-tool</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="text-heart" @size={{5}} />
+        <span class="icon-grid-name">text-heart</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="text-long" @size={{5}} />
+        <span class="icon-grid-name">text-long</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="text-multi-select" @size={{5}} />
+        <span class="icon-grid-name">text-multi-select</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="text-plus" @size={{5}} />
+        <span class="icon-grid-name">text-plus</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="text-short" @size={{5}} />
+        <span class="icon-grid-name">text-short</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="text-short-1" @size={{5}} />
+        <span class="icon-grid-name">text-short-1</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="trash-can" @size={{5}} />
+        <span class="icon-grid-name">trash-can</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="underline" @size={{5}} />
+        <span class="icon-grid-name">underline</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="unlock" @size={{5}} />
+        <span class="icon-grid-name">unlock</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="unpin" @size={{5}} />
+        <span class="icon-grid-name">unpin</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="upload" @size={{5}} />
+        <span class="icon-grid-name">upload</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="voicemail" @size={{5}} />
+        <span class="icon-grid-name">voicemail</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="website" @size={{5}} />
+        <span class="icon-grid-name">website</span>
+      </div>
+      <div class="icon-grid-item">
+        <Cu::Icon @name="workflow-automation" @size={{5}} />
+        <span class="icon-grid-name">workflow-automation</span>
+      </div>
+    </div>
+  </div>
+</div>

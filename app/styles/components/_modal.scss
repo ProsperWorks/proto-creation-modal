@@ -1,0 +1,102 @@
+// ============================================================
+// Copper Design System — Modal / Dialog Component
+// ============================================================
+
+@use '../variables' as *;
+
+// ------------------------------------------------------------
+// Backdrop overlay
+// ------------------------------------------------------------
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-modal;
+  background-color: rgba(#19092f, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $scale-6;
+}
+
+// ------------------------------------------------------------
+// Modal panel
+// ------------------------------------------------------------
+
+.modal {
+  position: relative;
+  z-index: $z-index-modal + 1;
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - $scale-12);
+  display: flex;
+  flex-direction: column;
+
+  background-color: $white;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-elevation-3;
+  overflow: hidden;
+}
+
+.modal-sm { max-width: 380px; }
+.modal-lg { max-width: 720px; }
+
+// ------------------------------------------------------------
+// Modal sections
+// ------------------------------------------------------------
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $scale-4;
+  padding: $scale-5 $scale-6;
+  border-bottom: $border-width solid $color-border-default;
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: $font-size-4;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: $line-height-tight;
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  border-radius: $radius-md;
+  color: $color-text-tertiary;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: $grey-3;
+    color: $color-text-primary;
+  }
+}
+
+.modal-body {
+  padding: $scale-5 $scale-6;
+  overflow-y: auto;
+  flex: 1;
+  font-size: $font-size-2;
+  color: $color-text-secondary;
+  line-height: $line-height-base;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $scale-2;
+  padding: $scale-4 $scale-6;
+  border-top: $border-width solid $color-border-default;
+  background-color: $grey-2;
+  flex-shrink: 0;
+}

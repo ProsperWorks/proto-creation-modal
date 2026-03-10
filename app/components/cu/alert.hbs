@@ -1,0 +1,28 @@
+{{!--
+  cu/alert — Inline alert / banner
+  Use for contextual messages on a page (not floating)
+
+  @arg variant  {string}  'info' (default) | 'success' | 'warning' | 'danger'
+  @arg title    {string}  Bold heading line (optional)
+
+  Usage:
+    <Cu::Alert @variant="success" @title="Saved!">Your changes have been saved.</Cu::Alert>
+    <Cu::Alert @variant="danger">Something went wrong.</Cu::Alert>
+--}}
+
+<div
+  class={{concat
+    "alert"
+    " alert-" (or @variant "info")
+    (if @class (concat " " @class))
+  }}
+  role="alert"
+  ...attributes
+>
+  <div class="alert-content">
+    {{#if @title}}
+      <div class="alert-title">{{@title}}</div>
+    {{/if}}
+    <div class="alert-message">{{yield}}</div>
+  </div>
+</div>

@@ -1,0 +1,128 @@
+// ============================================================
+// Copper Design System — Dropdown / Menu Component
+// Popover menus triggered by buttons or cells
+// ============================================================
+
+@use '../variables' as *;
+
+// ------------------------------------------------------------
+// Dropdown container — positions the trigger + panel
+// ------------------------------------------------------------
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+// ------------------------------------------------------------
+// Dropdown panel — the floating menu itself
+// ------------------------------------------------------------
+
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + $scale-1);
+  left: 0;
+  z-index: $z-index-dropdown;
+  min-width: 180px;
+
+  background-color: $white;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-elevation-2;
+  padding: $scale-1 0;
+
+  // Right-aligned variant
+  &.dropdown-panel-right {
+    left: auto;
+    right: 0;
+  }
+
+  // Wide variant for feature-rich menus
+  &.dropdown-panel-wide {
+    min-width: 240px;
+  }
+}
+
+// ------------------------------------------------------------
+// Dropdown item
+// ------------------------------------------------------------
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: $scale-2;
+  padding: $scale-2 $scale-4;
+  height: 36px;
+
+  font-size: $font-size-2;
+  font-weight: $font-weight-regular;
+  color: $color-text-primary;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+
+  .dropdown-item-icon {
+    width: 16px;
+    height: 16px;
+    color: $color-text-tertiary;
+    flex-shrink: 0;
+  }
+
+  .dropdown-item-trailing {
+    margin-left: auto;
+    font-size: $font-size-1;
+    color: $color-text-tertiary;
+  }
+
+  &:hover {
+    background-color: $grape-0;
+    color: $color-text-primary;
+
+    .dropdown-item-icon { color: $color-text-secondary; }
+  }
+
+  &.is-active {
+    background-color: $grape-0;
+    color: $grape-purple;
+    font-weight: $font-weight-medium;
+  }
+
+  &.is-destructive {
+    color: $red-7;
+
+    .dropdown-item-icon { color: $red-7; }
+
+    &:hover {
+      background-color: $red-0;
+    }
+  }
+
+  &.is-disabled {
+    color: $color-text-disabled;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+// ------------------------------------------------------------
+// Dropdown section header
+// ------------------------------------------------------------
+
+.dropdown-header {
+  padding: $scale-2 $scale-4 $scale-1;
+  font-size: $font-size-0;
+  font-weight: $font-weight-semibold;
+  color: $color-text-tertiary;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+// ------------------------------------------------------------
+// Dropdown divider
+// ------------------------------------------------------------
+
+.dropdown-divider {
+  height: $border-width;
+  background-color: $color-border-default;
+  margin: $scale-1 0;
+}

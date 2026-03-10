@@ -1,0 +1,128 @@
+// ============================================================
+// Copper Design System — Typography
+// ============================================================
+
+@use 'variables' as *;
+
+// ------------------------------------------------------------
+// Heading scale
+// H1–H6 with Inter semibold, tight line-height
+// ------------------------------------------------------------
+
+.h1 {
+  font-size: $font-size-9;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.h2 {
+  font-size: $font-size-8;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.h3 {
+  font-size: $font-size-7;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.h4 {
+  font-size: $font-size-6;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.h5 {
+  font-size: $font-size-5;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-base;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.h6 {
+  font-size: $font-size-4;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-base;
+}
+
+// Apply to native heading elements too
+h1 { @extend .h1; }
+h2 { @extend .h2; }
+h3 { @extend .h3; }
+h4 { @extend .h4; }
+h5 { @extend .h5; }
+h6 { @extend .h6; }
+
+// ------------------------------------------------------------
+// Body text
+// Default body is 14px/regular (Small/Regular in Figma)
+// ------------------------------------------------------------
+
+.text-body-lg {
+  font-size: $font-size-3;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+}
+
+.text-body {
+  font-size: $font-size-2;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+}
+
+.text-body-sm {
+  font-size: $font-size-1;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+}
+
+.text-caption {
+  font-size: $font-size-0;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+}
+
+// ------------------------------------------------------------
+// Weight modifiers
+// ------------------------------------------------------------
+
+.text-regular  { font-weight: $font-weight-regular; }
+.text-medium   { font-weight: $font-weight-medium; }
+.text-semibold { font-weight: $font-weight-semibold; }
+
+// ------------------------------------------------------------
+// Color modifiers
+// ------------------------------------------------------------
+
+.text-primary   { color: $color-text-primary; }
+.text-secondary { color: $color-text-secondary; }
+.text-tertiary  { color: $color-text-tertiary; }
+.text-disabled  { color: $color-text-disabled; }
+.text-link      { color: $color-text-link; }
+.text-on-brand  { color: $color-text-on-brand; }
+.text-success   { color: $color-success; }
+.text-danger    { color: $color-danger; }
+.text-warning   { color: $color-warning; }
+
+// ------------------------------------------------------------
+// Utility
+// ------------------------------------------------------------
+
+.text-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.text-uppercase { text-transform: uppercase; }
+.text-lowercase { text-transform: lowercase; }
+.text-capitalize { text-transform: capitalize; }
+
+.text-left   { text-align: left; }
+.text-center { text-align: center; }
+.text-right  { text-align: right; }

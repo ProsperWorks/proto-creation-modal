@@ -1,0 +1,91 @@
+---
+description: Copper Design System — complete Cu:: component and CSS class reference for templates and styles
+globs: app/templates/**/*.hbs,app/styles/**/*.scss,app/components/cu/**
+alwaysApply: false
+---
+
+# Copper Design System Reference
+
+## Cu:: Components
+
+| Component | Key `@args` |
+|---|---|
+| `Cu::Button` | `@variant` (primary/secondary/ghost/destructive/link) · `@size` (sm/md/lg) · `@iconOnly` · `@disabled` · `@type` |
+| `Cu::Input` | `@label` · `@labelIcon` (icon name shown inline in label, 12px) · `@placeholder` · `@hint` · `@error` · `@required` · `@size` (sm/md/lg) · `@value` · `@type` · `@disabled` · `@id` |
+| `Cu::Checkbox` | `@label` · `@checked` · `@onChange` · `@disabled` · `@id` |
+| `Cu::Avatar` | `@src` · `@initials` · `@name` · `@size` (2xs/xs/sm/md/lg/xl/3xl/2xl → 16–64px) · `@color` (grape/indigo/green/red/grey) |
+| `Cu::AvatarWithText` | yields `.avatar-name` + `.avatar-sub` inside `.avatar-with-text` |
+| `Cu::Icon` | `@name` (kebab SVG id) · `@size` (3=12px / 4=16px / 5=20px / 6=24px / 8=40px) · `@color` (black-3/black-2/black-1/white/grey-5/grey-4/grape-purple/green-7/red-7/yellow-7/indigo-5) |
+| `Cu::Card` | `@variant` (elevated/flat) · `@title` · `@subtitle` · named blocks `<:header>` `<:body>` `<:footer>` |
+| `Cu::Tag` | `@color` (grape/indigo/purple/pink/red/teal/green/yellow/grey/ghost) · `@size` (sm) |
+| `Cu::Pill` | dismissible chip — `.pill-label` + `.pill-dismiss` inside |
+| `Cu::Badge` | numeric dot — `@variant` (success/danger/warning) |
+| `Cu::Alert` | `@variant` (info/success/warning/danger) |
+| `Cu::StatusTag` | status label |
+| `Cu::Tooltip` | `@text` hover tooltip |
+| `Cu::ThemeToggle` | light/dark toggle (already in topbar) |
+
+## CSS Class Patterns (no new files needed)
+
+**Buttons**
+`.btn .btn-{primary|secondary|ghost|destructive|link}` `.btn-{sm|lg}` `.btn-icon-only` `.btn-group`
+
+**Forms**
+`.form-group` › `.form-label` (+ `.form-required`) › `.form-control` (`.form-control-sm` / `.form-control-lg`) › `.form-hint` / `.form-error`  
+Input with icon: `.input-wrapper` (+ `.has-trailing-icon`) › `.input-icon-leading` / `.input-icon-trailing`  
+Select: `select.form-control` · Textarea: `textarea.form-control`  
+Checkbox: `.checkbox-wrapper` › `.checkbox` + `.checkbox-label`  
+Radio: `.radio-wrapper` › `.radio`  
+Toggle: `.toggle-wrapper` › `.toggle` › `input[type=checkbox]` + `.toggle-track` › `.toggle-thumb`
+
+**Modal**
+`.modal-backdrop` › `.modal` (`.modal-sm` / `.modal-lg`) › `.modal-header` › `.modal-title` + `.modal-close`; `.modal-body`; `.modal-footer`
+
+**Dropdown**
+`.dropdown` › `.dropdown-panel` (`.dropdown-panel-right` / `.dropdown-panel-wide`) › `.dropdown-item` (`.is-active` / `.is-destructive` / `.is-disabled`) + `.dropdown-header` + `.dropdown-divider`
+
+**Cards**
+`.card` (`.card-elevated` / `.card-flat`) › `.card-header` › `.card-title` + `.card-subtitle`; `.card-body`; `.card-footer`
+
+**Tags / Pills / Badges**
+`.tag .tag-{grape|indigo|purple|pink|red|teal|green|yellow|grey|ghost}` `.tag-sm`  
+`.pill` (`.pill-sm` / `.pill-xs`) › `.pill-label` + `.pill-dismiss`  
+`.badge` (`.badge-lg` / `.badge-success` / `.badge-danger` / `.badge-warning`)
+
+**Avatars**
+`.avatar .avatar-{2xs|xs|sm|md|lg|xl|3xl|2xl} .avatar-{grape|indigo|green|red|grey}`  
+`.avatar-group` · `.avatar-with-text` › `.avatar-name` + `.avatar-sub`
+
+**Typography**
+`.h1`–`.h6` · `.text-body-lg` / `.text-body` / `.text-body-sm` / `.text-caption`  
+Weight: `.text-{regular|medium|semibold}`  
+Color: `.text-{primary|secondary|tertiary|disabled|link|on-brand|success|danger|warning}`  
+Util: `.text-truncate` · `.text-{uppercase|lowercase|capitalize}` · `.text-{left|center|right}`
+
+**Layout Utilities**
+Display: `.d-{none|block|inline|flex|grid}` `.d-inline-flex`  
+Flex: `.flex-{row|col|wrap}` · `.items-{start|center|end|stretch}` · `.justify-{start|center|end|between|around}` · `.flex-{1|auto|none}` · `.self-{start|center|end|stretch}`  
+Spacing: `.m{t|r|b|l|x|y}-{0–10}` · `.p{t|r|b|l|x|y}-{0–10}` · `.gap-{0–10}`  
+Size: `.w-full` `.h-full`  
+Position: `.pos-{relative|absolute|fixed|sticky}`  
+Misc: `.rounded-{sm|md|lg|xl|full|none}` · `.overflow-{hidden|auto|scroll}` · `.cursor-{pointer|default|not-allowed}` · `.visible` `.invisible`
+
+## Spacing Scale
+`$scale-1=4px · 2=8px · 3=12px · 4=16px · 5=20px · 6=24px · 7=32px · 8=40px · 9=48px · 10=64px`
+
+## Common Icon Names
+`person` · `close` · `search` · `edit` · `trash-can` · `plus` · `add-circle` · `check` · `checkmark-circle` · `chevron-{down|up|left|right}` · `arrow-{up|down|left|right}` · `calendar` · `email` · `phone` · `location` · `tag` · `settings` · `overflow-{vertical|horizontal}` · `filter` · `sort` · `star` · `link` · `copy` · `download` · `upload` · `eye` · `lock` · `flag` · `comment` · `attachment` · `info` · `alert` · `dropdown-carrot`
+
+## Keeping This File in Sync
+
+**Whenever design system files are changed, update this file before finishing the task.**
+
+| What changed | What to update here |
+|---|---|
+| New or removed `Cu::` component | Add/remove its row in the Components table |
+| Changed `@arg` name, type, or options | Update the relevant component row |
+| New or removed CSS class / modifier | Add/remove it in the CSS Patterns section |
+| New icon added to `app/icons/` | Add its name to Common Icon Names |
+| New spacing token in `_variables.scss` | Update the Spacing Scale line |
+
+Make targeted edits only — do not rewrite the whole file.

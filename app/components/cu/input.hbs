@@ -1,0 +1,53 @@
+{{!--
+  cu/input — Text input field with optional label, hint, and error
+
+  @arg label     {string}  Label text
+  @arg labelIcon {string}  Icon name shown inline in the label (12px, after text)
+  @arg hint      {string}  Helper text below the input
+  @arg error     {string}  Validation error message (triggers error styling)
+  @arg required  {boolean} Marks field as required (adds red asterisk)
+  @arg size      {string}  'sm' | 'md' (default) | 'lg'
+  @arg value     {any}     Bound value
+  @arg onChange  {action}  Action called on input — receives the native Event
+  @arg type      {string}  HTML input type (default: 'text')
+
+  Usage:
+    <Cu::Input @label="Email" @hint="We'll never share your email" @required={{true}} />
+    <Cu::Input @label="Due date" @labelIcon="calendar" @required={{true}} />
+    <Cu::Input @label="Search" @value={{this.query}} @onChange={{this.onSearch}} />
+--}}
+
+<div class="form-group" ...attributes>
+  {{#if @label}}
+    <label class="form-label" for={{@id}}>
+      {{@label}}
+      {{#if @required}}<span class="form-required" aria-hidden="true">*</span>{{/if}}
+      {{#if @labelIcon}}
+        <span class="form-label-icon"><Cu::Icon @name={{@labelIcon}} @size="3" /></span>
+      {{/if}}
+    </label>
+  {{/if}}
+
+  <input
+    id={{@id}}
+    type={{or @type "text"}}
+    class={{concat
+      "form-control"
+      (if (eq @size "sm") " form-control-sm")
+      (if (eq @size "lg") " form-control-lg")
+      (if @error " is-error")
+    }}
+    value={{@value}}
+    placeholder={{@placeholder}}
+    disabled={{@disabled}}
+    required={{@required}}
+    aria-invalid={{if @error "true"}}
+    {{on "input" this.handleInput}}
+  />
+
+  {{#if @error}}
+    <span class="form-error" role="alert">{{@error}}</span>
+  {{else if @hint}}
+    <span class="form-hint">{{@hint}}</span>
+  {{/if}}
+</div>

@@ -1,0 +1,31 @@
+{{!--
+  cu/tooltip — Dark tooltip popup on hover/focus
+  Wraps any trigger element and surfaces text on hover.
+  Mirrors Figma "Tooltip" component (node 9697:3016)
+
+  Uses the CSS [data-tooltip] attribute approach — no JS required.
+
+  @arg text      {string}  Tooltip label text (required)
+  @arg position  {string}  'top' (default) | 'bottom' | 'left' | 'right'
+
+  Usage:
+    <Cu::Tooltip @text="Edit record">
+      <button class="btn btn-icon-only btn-secondary btn-sm">
+        <Cu::Icon @name="edit" @size={{4}} />
+      </button>
+    </Cu::Tooltip>
+
+    <Cu::Tooltip @text="Copied!" @position="bottom">
+      <span>Copy</span>
+    </Cu::Tooltip>
+--}}
+
+<span
+  data-tooltip={{@text}}
+  data-tooltip-pos={{if @position @position "top"}}
+  class={{if @class @class}}
+  style="display: inline-flex;"
+  ...attributes
+>
+  {{yield}}
+</span>

@@ -1,0 +1,85 @@
+// ============================================================
+// Prototype — Add a Person creation modal
+// ============================================================
+
+@use '../variables' as *;
+
+// Two-column form row
+.proto-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $scale-3;
+}
+
+// Three-column form row
+.proto-form-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: $scale-3;
+}
+
+// Address row: street wider than city
+.proto-address-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: $scale-3;
+}
+
+// Small section label (e.g. "Required", "Basic Details")
+.proto-section-label {
+  font-size: $font-size-1;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  margin-bottom: $scale-2;
+}
+
+// Owner field: looks like a form-control but contains a pill
+.proto-owner-field {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 $scale-2;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-md;
+  background-color: $white;
+
+  &:hover {
+    border-color: $color-border-strong;
+  }
+}
+
+// Input with trailing icon — no forced leading padding
+.proto-input-trailing {
+  position: relative;
+
+  .form-control {
+    padding-right: $scale-8;
+  }
+
+  .proto-trailing-icon {
+    position: absolute;
+    right: $scale-3;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-tertiary;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+  }
+}
+
+// Half-width container (e.g. Anniversary)
+.proto-half-width {
+  max-width: calc(50% - #{$scale-2});
+}
+
+// Full name sub-label in expanded state
+.proto-fullname-label {
+  display: flex;
+  align-items: center;
+  gap: $scale-1;
+  font-size: $font-size-1;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $scale-2;
+}

@@ -1,0 +1,120 @@
+// ============================================================
+// Copper Design System — Tooltip
+// Usage: add data-tooltip="text" to any block/inline element.
+// Placement: data-tooltip-pos="top" (default) | "bottom" | "left" | "right"
+// Matches Figma "Tooltip" component (node 9697:3016)
+// ============================================================
+
+@use '../variables' as *;
+
+$tooltip-bg:      $black-3;
+$tooltip-z:       500;
+$tooltip-gap:     6px;   // space between trigger and tooltip
+$tooltip-arrow:   5px;   // caret size
+
+[data-tooltip] {
+  position: relative;
+
+  // Tooltip bubble
+  &::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + #{$tooltip-gap});
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 6px 10px;
+    background-color: $tooltip-bg;
+    color: $white;
+    font-family: $font-family-base;
+    font-size: $font-size-2;
+    font-weight: $font-weight-regular;
+    line-height: 1.4;
+    white-space: nowrap;
+    border-radius: $radius-md;
+
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease, visibility 0.12s ease;
+    z-index: $tooltip-z;
+  }
+
+  // Downward-pointing caret (tooltip above by default)
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + #{$tooltip-gap - $tooltip-arrow});
+    left: 50%;
+    transform: translateX(-50%);
+
+    border: $tooltip-arrow solid transparent;
+    border-top-color: $tooltip-bg;
+
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease, visibility 0.12s ease;
+    z-index: $tooltip-z;
+  }
+
+  &:hover::before,
+  &:hover::after,
+  &:focus-visible::before,
+  &:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // ── Placement: bottom ────────────────────────────────────
+  &[data-tooltip-pos="bottom"] {
+    &::before {
+      top: calc(100% + #{$tooltip-gap});
+      bottom: auto;
+    }
+    &::after {
+      top: calc(100% + #{$tooltip-gap - $tooltip-arrow});
+      bottom: auto;
+      border-top-color: transparent;
+      border-bottom-color: $tooltip-bg;
+    }
+  }
+
+  // ── Placement: left ──────────────────────────────────────
+  &[data-tooltip-pos="left"] {
+    &::before {
+      top: 50%;
+      right: calc(100% + #{$tooltip-gap});
+      left: auto;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+    &::after {
+      top: 50%;
+      right: calc(100% + #{$tooltip-gap - $tooltip-arrow});
+      left: auto;
+      bottom: auto;
+      transform: translateY(-50%);
+      border-top-color: transparent;
+      border-left-color: $tooltip-bg;
+    }
+  }
+
+  // ── Placement: right ─────────────────────────────────────
+  &[data-tooltip-pos="right"] {
+    &::before {
+      top: 50%;
+      left: calc(100% + #{$tooltip-gap});
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+    &::after {
+      top: 50%;
+      left: calc(100% + #{$tooltip-gap - $tooltip-arrow});
+      bottom: auto;
+      transform: translateY(-50%);
+      border-top-color: transparent;
+      border-right-color: $tooltip-bg;
+    }
+  }
+}

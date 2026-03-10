@@ -1,0 +1,249 @@
+// ============================================================
+// Copper Design System — Dark Theme Palette
+// Source: Alloy Design System V2.1 (Figma) node 9626-2704
+//
+// Usage: Add [data-theme="dark"] to <html> or <body> to
+//        activate dark mode. Components should reference
+//        CSS custom properties (var(--black-3), etc.) to
+//        automatically respond to theme changes.
+// ============================================================
+
+// ------------------------------------------------------------
+// Light Theme Baseline (CSS custom properties on :root)
+// ------------------------------------------------------------
+
+:root {
+  // Black / Deep Purple
+  --black-3: #19092f;
+  --black-2: #5f5965;
+  --black-1: #918d97;
+
+  // Neutrals
+  --white:  #ffffff;
+  --grey-0: #fafafa;
+  --grey-1: #f8f8f9;
+  --grey-2: #f6f6f6;
+  --grey-3: #f1f1f1;
+  --grey-4: #e3e2e2;
+  --grey-5: #bfbec2;
+
+  // Grape
+  --grape-0:          #f9f8fb;
+  --grape-1:          #f5f3f8;
+  --grape-2:          #efecf3;
+  --grape-3:          #e4dfeb;
+  --grape-4:          #cbc1d8;
+  --grape-5:          #9d8ab5;
+  --grape-6:          #2d1361;
+  --grapePurple:      #3b166a;
+  --azaleaPink:       #e24272;
+  --navigationPurple: #320e4d;
+
+  // Indigo
+  --indigo-0: #dee3ff;
+  --indigo-1: #b6c2fc;
+  --indigo-2: #8fa0f5;
+  --indigo-3: #6d82ec;
+  --indigo-4: #5269de;
+  --indigo-5: #3c54cb;
+  --indigo-6: #2b41b2;
+  --indigo-7: #1e3192;
+  --indigo-8: #14236e;
+  --indigo-9: #0c1647;
+
+  // Purple
+  --purple-0: #f1dfff;
+  --purple-1: #e4c6fb;
+  --purple-2: #d5adf5;
+  --purple-3: #c695eb;
+  --purple-4: #b57fdc;
+  --purple-5: #a16bc9;
+  --purple-6: #8a58ae;
+  --purple-7: #6f448e;
+  --purple-8: #503068;
+  --purple-9: #311d40;
+
+  // Pink
+  --pink-0: #ffebef;
+  --pink-1: #ffc1d0;
+  --pink-2: #ff99b2;
+  --pink-3: #ff7193;
+  --pink-4: #ff4874;
+  --pink-5: #ff3465;
+  --pink-6: #d92c55;
+  --pink-7: #b32446;
+  --pink-8: #8c1c37;
+  --pink-9: #661428;
+
+  // Teal
+  --teal-0: #defffa;
+  --teal-1: #aefcf0;
+  --teal-2: #7ff7e5;
+  --teal-3: #57efd9;
+  --teal-4: #38e4ca;
+  --teal-5: #20d5ba;
+  --teal-6: #11c1a6;
+  --teal-7: #07a78f;
+  --teal-8: #018a75;
+  --teal-9: #006b5b;
+
+  // Green
+  --green-0: #defff1;
+  --green-1: #aefcda;
+  --green-2: #7ff7c3;
+  --green-3: #57efad;
+  --green-4: #37e499;
+  --green-5: #20d486;
+  --green-6: #11c074;
+  --green-7: #07a661;
+  --green-8: #01884e;
+  --green-9: #00693b;
+
+  // Yellow
+  --yellow-0: #fff4de;
+  --yellow-1: #fde2ae;
+  --yellow-2: #f8d080;
+  --yellow-3: #f2bf58;
+  --yellow-4: #e8ae39;
+  --yellow-5: #db9e22;
+  --yellow-6: #ca8d12;
+  --yellow-7: #b57b08;
+  --yellow-8: #9c6902;
+  --yellow-9: #825700;
+
+  // Red
+  --red-0: #ffdee0;
+  --red-1: #fdaeb3;
+  --red-2: #f88088;
+  --red-3: #f25863;
+  --red-4: #e83945;
+  --red-5: #db222f;
+  --red-6: #ca121f;
+  --red-7: #b50814;
+  --red-8: #9c020d;
+  --red-9: #820009;
+
+  // Orange
+  --orange-0: #fff7ed;
+  --orange-7: #c2410c;
+}
+
+// ------------------------------------------------------------
+// Dark Theme Overrides
+// ------------------------------------------------------------
+
+[data-theme="dark"] {
+  // Black / Deep Purple (inverted — lightest becomes text)
+  --black-3: #ffffff;
+  --black-2: #f8f8f9;
+  --black-1: #f6f6f6;
+
+  // Neutrals (dark surfaces)
+  --white:  #140d1d;
+  --grey-0: #1c1528;
+  --grey-1: #37313f;
+  --grey-2: #484250;
+  --grey-3: #534c5b;
+  --grey-4: #605968;
+  --grey-5: #706977;
+
+  // Grape (dark surfaces)
+  --grape-0:          #281a3b;
+  --grape-1:          #39294d;
+  --grape-2:          #493a5d;
+  --grape-3:          #5b4974;
+  --grape-4:          #675480;
+  --grape-5:          #9f90b6;
+  --grape-6:          #e9e4f3;
+  --grapePurple:      #f9f8fb;
+  --azaleaPink:       #ff7193;
+  --navigationPurple: #f9f8fb;
+
+  // Indigo (scale reversed: 0 = darkest, 9 = lightest)
+  --indigo-0: #0c1647;
+  --indigo-1: #14236e;
+  --indigo-2: #1e3192;
+  --indigo-3: #2b41b2;
+  --indigo-4: #6d82ec;
+  --indigo-5: #8fa0f5;
+  --indigo-6: #b6c2fc;
+  --indigo-7: #dee3ff;
+  --indigo-8: #ecefff;
+  --indigo-9: #f7f8ff;
+
+  // Purple (scale reversed)
+  --purple-0: #311d40;
+  --purple-1: #503068;
+  --purple-2: #6f448e;
+  --purple-3: #8a58ae;
+  --purple-4: #a16bc9;
+  --purple-5: #b57fdc;
+  --purple-6: #c695eb;
+  --purple-7: #d5adf5;
+  --purple-8: #e4c6fb;
+  --purple-9: #f1dfff;
+
+  // Pink (scale reversed)
+  --pink-0: #e81143;
+  --pink-1: #ea1345;
+  --pink-2: #f21549;
+  --pink-3: #fb1d52;
+  --pink-4: #ff3465;
+  --pink-5: #ff4874;
+  --pink-6: #ff7193;
+  --pink-7: #ff99b2;
+  --pink-8: #ffc1d0;
+  --pink-9: #ffebef;
+
+  // Teal (scale reversed)
+  --teal-0: #006b5b;
+  --teal-1: #018a75;
+  --teal-2: #07a78f;
+  --teal-3: #11c1a6;
+  --teal-4: #20d5ba;
+  --teal-5: #38e4ca;
+  --teal-6: #57efd9;
+  --teal-7: #7ff7e5;
+  --teal-8: #aefcf0;
+  --teal-9: #defffa;
+
+  // Green (brighter mid-range for dark backgrounds)
+  --green-0: #25c47e;
+  --green-1: #2fce88;
+  --green-2: #36d590;
+  --green-3: #3edc97;
+  --green-4: #48e8a2;
+  --green-5: #4eeca7;
+  --green-6: #57efad;
+  --green-7: #7ff7c3;
+  --green-8: #aefcda;
+  --green-9: #defff1;
+
+  // Yellow (warmer mid-range for dark backgrounds)
+  --yellow-0: #d8a338;
+  --yellow-1: #dfaa3f;
+  --yellow-2: #e7b246;
+  --yellow-3: #eeb84a;
+  --yellow-4: #f0ba4d;
+  --yellow-5: #f0bb52;
+  --yellow-6: #f2bf58;
+  --yellow-7: #f8d080;
+  --yellow-8: #fde2ae;
+  --yellow-9: #fff4de;
+
+  // Red (higher contrast for dark backgrounds)
+  --red-0: #ce2d39;
+  --red-1: #d53541;
+  --red-2: #db3b47;
+  --red-3: #de3d49;
+  --red-4: #e24651;
+  --red-5: #ef535e;
+  --red-6: #f25863;
+  --red-7: #f88088;
+  --red-8: #fdaeb3;
+  --red-9: #ffdee0;
+
+  // Orange (no dark-mode variant in Figma — kept same as light)
+  --orange-0: #fff7ed;
+  --orange-7: #c2410c;
+}

@@ -1,0 +1,146 @@
+// ============================================================
+// Copper Design System — Utility Classes
+// Spacing, display, flex, and layout helpers
+// ============================================================
+
+@use 'variables' as *;
+
+// ------------------------------------------------------------
+// Spacing utilities: margin and padding
+// m-{n}, p-{n} where n maps to $scale-{n}
+// mx, my, mt, mr, mb, ml / px, py, pt, pr, pb, pl
+// ------------------------------------------------------------
+
+$spacing-map: (
+  '0':  $scale-0,
+  '1':  $scale-1,
+  '2':  $scale-2,
+  '3':  $scale-3,
+  '4':  $scale-4,
+  '5':  $scale-5,
+  '6':  $scale-6,
+  '7':  $scale-7,
+  '8':  $scale-8,
+  '9':  $scale-9,
+  '10': $scale-10,
+);
+
+@each $key, $value in $spacing-map {
+  .m-#{$key}  { margin: $value !important; }
+  .mt-#{$key} { margin-top: $value !important; }
+  .mr-#{$key} { margin-right: $value !important; }
+  .mb-#{$key} { margin-bottom: $value !important; }
+  .ml-#{$key} { margin-left: $value !important; }
+  .mx-#{$key} { margin-left: $value !important; margin-right: $value !important; }
+  .my-#{$key} { margin-top: $value !important; margin-bottom: $value !important; }
+
+  .p-#{$key}  { padding: $value !important; }
+  .pt-#{$key} { padding-top: $value !important; }
+  .pr-#{$key} { padding-right: $value !important; }
+  .pb-#{$key} { padding-bottom: $value !important; }
+  .pl-#{$key} { padding-left: $value !important; }
+  .px-#{$key} { padding-left: $value !important; padding-right: $value !important; }
+  .py-#{$key} { padding-top: $value !important; padding-bottom: $value !important; }
+}
+
+// ------------------------------------------------------------
+// Gap utilities (for flex/grid)
+// ------------------------------------------------------------
+
+@each $key, $value in $spacing-map {
+  .gap-#{$key} { gap: $value !important; }
+}
+
+// ------------------------------------------------------------
+// Display
+// ------------------------------------------------------------
+
+.d-none    { display: none !important; }
+.d-block   { display: block !important; }
+.d-inline  { display: inline !important; }
+.d-inline-block { display: inline-block !important; }
+.d-flex    { display: flex !important; }
+.d-inline-flex { display: inline-flex !important; }
+.d-grid    { display: grid !important; }
+
+// ------------------------------------------------------------
+// Flexbox utilities
+// ------------------------------------------------------------
+
+.flex-row     { flex-direction: row !important; }
+.flex-col      { flex-direction: column !important; }
+.flex-wrap    { flex-wrap: wrap !important; }
+.flex-nowrap  { flex-wrap: nowrap !important; }
+
+.items-start   { align-items: flex-start !important; }
+.items-center  { align-items: center !important; }
+.items-end     { align-items: flex-end !important; }
+.items-stretch { align-items: stretch !important; }
+
+.justify-start    { justify-content: flex-start !important; }
+.justify-center   { justify-content: center !important; }
+.justify-end      { justify-content: flex-end !important; }
+.justify-between  { justify-content: space-between !important; }
+.justify-around   { justify-content: space-around !important; }
+
+.flex-1   { flex: 1 1 0% !important; }
+.flex-auto { flex: 1 1 auto !important; }
+.flex-none { flex: none !important; }
+
+.self-start   { align-self: flex-start !important; }
+.self-center  { align-self: center !important; }
+.self-end     { align-self: flex-end !important; }
+.self-stretch { align-self: stretch !important; }
+
+// ------------------------------------------------------------
+// Width / Height
+// ------------------------------------------------------------
+
+.w-full   { width: 100% !important; }
+.w-auto   { width: auto !important; }
+.h-full   { height: 100% !important; }
+.h-auto   { height: auto !important; }
+
+// ------------------------------------------------------------
+// Overflow
+// ------------------------------------------------------------
+
+.overflow-hidden { overflow: hidden !important; }
+.overflow-auto   { overflow: auto !important; }
+.overflow-scroll { overflow: scroll !important; }
+.overflow-x-auto { overflow-x: auto !important; }
+
+// ------------------------------------------------------------
+// Position
+// ------------------------------------------------------------
+
+.pos-relative { position: relative !important; }
+.pos-absolute { position: absolute !important; }
+.pos-fixed    { position: fixed !important; }
+.pos-sticky   { position: sticky !important; }
+
+// ------------------------------------------------------------
+// Border radius
+// ------------------------------------------------------------
+
+.rounded-sm   { border-radius: $radius-sm !important; }
+.rounded-md   { border-radius: $radius-md !important; }
+.rounded-lg   { border-radius: $radius-lg !important; }
+.rounded-xl   { border-radius: $radius-xl !important; }
+.rounded-full { border-radius: $radius-full !important; }
+.rounded-none { border-radius: 0 !important; }
+
+// ------------------------------------------------------------
+// Visibility
+// ------------------------------------------------------------
+
+.visible   { visibility: visible !important; }
+.invisible { visibility: hidden !important; }
+
+// ------------------------------------------------------------
+// Cursor
+// ------------------------------------------------------------
+
+.cursor-pointer  { cursor: pointer !important; }
+.cursor-default  { cursor: default !important; }
+.cursor-not-allowed { cursor: not-allowed !important; }

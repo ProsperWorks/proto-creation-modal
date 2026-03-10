@@ -1,0 +1,21 @@
+{{!--
+  cu/status-tag — Tag with a color dot indicator
+  Mirrors Figma "Cell type=Status" table cell component
+
+  @arg status  {string}  '' (neutral) | 'active' | 'warning' | 'danger' | 'info' | 'brand'
+
+  Usage:
+    <Cu::StatusTag @status="active">Won</Cu::StatusTag>
+    <Cu::StatusTag @status="danger">Churned</Cu::StatusTag>
+--}}
+
+<span
+  class={{concat
+    "tag-status"
+    (if @status (concat " tag-status-" @status))
+    (if @class (concat " " @class))
+  }}
+  ...attributes
+>
+  {{yield}}
+</span>

@@ -1,0 +1,373 @@
+// ============================================================
+// Copper Design System — Form Components
+// Input, Textarea, Select, Checkbox, Radio, Toggle
+// ============================================================
+
+@use '../variables' as *;
+
+// ------------------------------------------------------------
+// Form group — wraps label + control + hint/error
+// ------------------------------------------------------------
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $scale-1;
+}
+
+// ------------------------------------------------------------
+// Label
+// ------------------------------------------------------------
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: $scale-1;
+  font-size: $font-size-1;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+
+  // Required asterisk
+  .form-required {
+    color: $red-4;
+  }
+
+  // Inline icon — 12px, vertically centred with label text
+  .form-label-icon {
+    display: flex;
+    align-items: center;
+    line-height: 0;
+    color: $color-text-tertiary;
+  }
+}
+
+// ------------------------------------------------------------
+// Base input / textarea / select
+// All share the same visual base
+// ------------------------------------------------------------
+
+.form-control {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: $scale-2 $scale-3;
+
+  font-family: $font-family-base;
+  font-size: $font-size-2;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+  color: $color-text-primary;
+
+  background-color: $white;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-md;
+
+  appearance: none;
+
+  &::placeholder {
+    color: $color-text-tertiary;
+  }
+
+  &:hover:not(:disabled):not(:focus) {
+    border-color: $black-2;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-border-brand;
+    box-shadow: $shadow-focus;
+  }
+
+  &:disabled {
+    background-color: $grey-2;
+    border-color: $color-border-disabled;
+    color: $color-text-disabled;
+    cursor: not-allowed;
+  }
+
+  // Error state
+  &.is-error {
+    border-color: $red-7;
+
+    &:focus {
+      box-shadow: $shadow-focus-error;
+    }
+  }
+
+  // Size modifiers
+  &.form-control-sm {
+    height: 28px;
+    padding: $scale-1 $scale-2;
+    font-size: $font-size-1;
+  }
+
+  &.form-control-lg {
+    height: 44px;
+    padding: $scale-3 $scale-4;
+    font-size: $font-size-3;
+  }
+}
+
+// Textarea removes fixed height
+textarea.form-control {
+  height: auto;
+  min-height: 80px;
+  resize: vertical;
+}
+
+// ------------------------------------------------------------
+// Select — native dropdown with custom arrow
+// ------------------------------------------------------------
+
+select.form-control {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23918d97' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $scale-3 center;
+  padding-right: $scale-8;
+  cursor: pointer;
+}
+
+// ------------------------------------------------------------
+// Input with icon — wrap in .input-with-icon
+// ------------------------------------------------------------
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .form-control {
+    padding-left: $scale-8;  // space for leading icon
+  }
+
+  .input-icon-leading {
+    position: absolute;
+    left: $scale-3;
+    color: $color-text-tertiary;
+    pointer-events: none;
+  }
+
+  .input-icon-trailing {
+    position: absolute;
+    right: $scale-3;
+    color: $color-text-tertiary;
+    pointer-events: none;
+  }
+
+  &.has-trailing-icon .form-control {
+    padding-right: $scale-8;
+  }
+}
+
+// ------------------------------------------------------------
+// Hint / helper text
+// ------------------------------------------------------------
+
+.form-hint {
+  font-size: $font-size-1;
+  color: $color-text-tertiary;
+}
+
+.form-error {
+  font-size: $font-size-1;
+  color: $red-7;
+}
+
+// ------------------------------------------------------------
+// Checkbox
+// Replaces native checkbox with custom styled version
+// ------------------------------------------------------------
+
+.checkbox-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: $scale-2;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  background-color: $white;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-sm;
+
+  cursor: pointer;
+  position: relative;
+
+  &:hover:not(:disabled) {
+    border-color: $black-2;
+    background-color: $grape-0;
+  }
+
+  &:checked {
+    background-color: $grape-purple;
+    border-color: $grape-purple;
+
+    // Checkmark via SVG background
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8' fill='none'%3E%3Cpath d='M1 4l3 3 5-6' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  &:indeterminate {
+    background-color: $grape-purple;
+    border-color: $grape-purple;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='2' viewBox='0 0 8 2'%3E%3Cpath d='M1 1h6' stroke='white' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: $shadow-focus;
+  }
+
+  &:disabled {
+    background-color: $grey-2;
+    border-color: $color-border-disabled;
+    cursor: not-allowed;
+
+    &:checked {
+      background-color: $grey-5;
+      border-color: $grey-5;
+    }
+  }
+}
+
+.checkbox-label {
+  font-size: $font-size-2;
+  color: $color-text-primary;
+  line-height: 1;
+}
+
+// ------------------------------------------------------------
+// Radio
+// Same visual approach as checkbox, circle shape
+// ------------------------------------------------------------
+
+.radio-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: $scale-2;
+  cursor: pointer;
+  user-select: none;
+}
+
+.radio {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  background-color: $white;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-full;
+
+  cursor: pointer;
+  position: relative;
+
+  &:hover:not(:disabled) {
+    border-color: $black-2;
+    background-color: $grape-0;
+  }
+
+  &:checked {
+    border-color: $grape-purple;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: $radius-full;
+      background-color: $grape-purple;
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: $shadow-focus;
+  }
+
+  &:disabled {
+    background-color: $grey-2;
+    border-color: $color-border-disabled;
+    cursor: not-allowed;
+  }
+}
+
+// ------------------------------------------------------------
+// Toggle / Switch
+// ------------------------------------------------------------
+
+.toggle-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: $scale-2;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle {
+  // Implemented via a wrapping label + hidden checkbox
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+
+  input[type='checkbox'] {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+
+    &:checked + .toggle-track {
+      background-color: $grape-purple;
+
+      .toggle-thumb {
+        transform: translateX(16px);
+      }
+    }
+
+    &:focus-visible + .toggle-track {
+      box-shadow: $shadow-focus;
+    }
+
+    &:disabled + .toggle-track {
+      background-color: $grey-4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  background-color: $grey-4;
+  border-radius: $radius-full;
+  cursor: pointer;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background-color: $white;
+  border-radius: $radius-full;
+  box-shadow: $shadow-elevation-1;
+}

@@ -1,0 +1,169 @@
+{{page-title "Spacing — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Spacing</h1>
+    <p class="docs-page-description">
+      We use a <strong>4px base unit</strong> scale. All spacing should be a multiple of 4px.
+      Variables are <code class="docs-inline-code">$scale-0</code> through <code class="docs-inline-code">$scale-12</code>,
+      and utility classes <code class="docs-inline-code">.m-*</code> / <code class="docs-inline-code">.p-*</code>
+      map directly to the same scale.
+    </p>
+  </header>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Scale</h2>
+    <div class="docs-canvas">
+      <div class="spacing-ruler">
+        <div class="spacing-item">
+          <div class="spacing-label">scale-0</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 0; min-width: 0; height: 16px; border: 1px solid #cbc1d8;"></div>
+          </div>
+          <div class="spacing-value">0px</div>
+          <div class="spacing-var">$scale-0</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-1</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 4px;"></div>
+          </div>
+          <div class="spacing-value">4px</div>
+          <div class="spacing-var">$scale-1</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-2</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 8px;"></div>
+          </div>
+          <div class="spacing-value">8px</div>
+          <div class="spacing-var">$scale-2</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-3</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 12px;"></div>
+          </div>
+          <div class="spacing-value">12px</div>
+          <div class="spacing-var">$scale-3</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-4</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 16px;"></div>
+          </div>
+          <div class="spacing-value">16px</div>
+          <div class="spacing-var">$scale-4</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-5</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 20px;"></div>
+          </div>
+          <div class="spacing-value">20px</div>
+          <div class="spacing-var">$scale-5</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-6</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 24px;"></div>
+          </div>
+          <div class="spacing-value">24px</div>
+          <div class="spacing-var">$scale-6</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-7</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 32px;"></div>
+          </div>
+          <div class="spacing-value">32px</div>
+          <div class="spacing-var">$scale-7</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-8</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 40px;"></div>
+          </div>
+          <div class="spacing-value">40px</div>
+          <div class="spacing-var">$scale-8</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-9</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 48px;"></div>
+          </div>
+          <div class="spacing-value">48px</div>
+          <div class="spacing-var">$scale-9</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-10</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 64px;"></div>
+          </div>
+          <div class="spacing-value">64px</div>
+          <div class="spacing-var">$scale-10</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-11</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 80px;"></div>
+          </div>
+          <div class="spacing-value">80px</div>
+          <div class="spacing-var">$scale-11</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-label">scale-12</div>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" style="width: 96px;"></div>
+          </div>
+          <div class="spacing-value">96px</div>
+          <div class="spacing-var">$scale-12</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Utility classes</h2>
+    <p class="docs-section-description">
+      Margin and padding utilities follow the pattern <code class="docs-inline-code">.{m|p}{direction}-{scale}</code>.
+      Add <code class="docs-inline-code">!important</code> is baked in so utilities always win.
+    </p>
+    <div class="docs-code">
+      <code>{{!-- Margin --}}
+.m-4    → margin: 16px
+.mt-2   → margin-top: 8px
+.mx-6   → margin-left/right: 24px
+.my-0   → margin-top/bottom: 0
+
+{{!-- Padding --}}
+.p-5    → padding: 20px
+.px-4   → padding-left/right: 16px
+.py-3   → padding-top/bottom: 12px
+
+{{!-- Gap (flex/grid) --}}
+.gap-2  → gap: 8px
+.gap-4  → gap: 16px</code>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Border radius</h2>
+    <div class="docs-canvas">
+      <div class="d-flex gap-4 flex-wrap align-items-center">
+        <div style="width:48px;height:48px;background:#e4dfeb;border-radius:4px;" title=".rounded-sm"></div>
+        <div style="width:48px;height:48px;background:#cbc1d8;border-radius:6px;" title=".rounded-md"></div>
+        <div style="width:48px;height:48px;background:#9d8ab5;border-radius:8px;" title=".rounded-lg"></div>
+        <div style="width:48px;height:48px;background:#3b166a;border-radius:12px;" title=".rounded-xl"></div>
+        <div style="width:48px;height:48px;background:#2d1361;border-radius:9999px;" title=".rounded-full"></div>
+      </div>
+      <div class="d-flex gap-4 flex-wrap mt-3">
+        <span class="text-caption text-secondary" style="width:48px;text-align:center;">sm 4px</span>
+        <span class="text-caption text-secondary" style="width:48px;text-align:center;">md 6px</span>
+        <span class="text-caption text-secondary" style="width:48px;text-align:center;">lg 8px</span>
+        <span class="text-caption text-secondary" style="width:48px;text-align:center;">xl 12px</span>
+        <span class="text-caption text-secondary" style="width:48px;text-align:center;">full</span>
+      </div>
+    </div>
+  </div>
+</div>

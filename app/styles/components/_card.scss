@@ -1,0 +1,72 @@
+// ============================================================
+// Copper Design System — Card Component
+// Surface containers for grouped content
+// ============================================================
+
+@use '../variables' as *;
+
+// ------------------------------------------------------------
+// Base card
+// ------------------------------------------------------------
+
+.card {
+  background-color: $white;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+// Elevation variant — floats above the page
+.card-elevated {
+  border: none;
+  box-shadow: $shadow-elevation-2;
+}
+
+// Flat variant — no border or shadow
+.card-flat {
+  border: none;
+  background-color: $grey-2;
+}
+
+// ------------------------------------------------------------
+// Card sections
+// ------------------------------------------------------------
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $scale-4 $scale-5;
+  border-bottom: $border-width solid $color-border-default;
+}
+
+.card-body {
+  padding: $scale-5;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $scale-2;
+  padding: $scale-4 $scale-5;
+  border-top: $border-width solid $color-border-default;
+  background-color: $grey-2;
+}
+
+// ------------------------------------------------------------
+// Card title
+// ------------------------------------------------------------
+
+.card-title {
+  font-size: $font-size-3;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: $line-height-tight;
+}
+
+.card-subtitle {
+  font-size: $font-size-2;
+  color: $color-text-secondary;
+  margin-top: $scale-1;
+}

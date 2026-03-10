@@ -1,0 +1,30 @@
+{{!--
+  cu/avatar-with-text — Avatar paired with a name and optional sub-line
+  Mirrors Figma "Cell type=Profile image + text" and "Profile image + two row text"
+
+  @arg src      {string}  Image URL
+  @arg initials {string}  Initials fallback
+  @arg name     {string}  Primary line (required)
+  @arg sub      {string}  Secondary line (email, title, etc.)
+  @arg size     {string}  Avatar size — 'xs' | 'sm' | 'md' (default) | 'lg'
+  @arg color    {string}  Avatar color variant
+
+  Usage:
+    <Cu::AvatarWithText @initials="JD" @name="Jane Doe" @sub="jane@example.com" />
+--}}
+
+<span class={{concat "avatar-with-text" (if @class (concat " " @class))}} ...attributes>
+  <Cu::Avatar
+    @src={{@src}}
+    @initials={{@initials}}
+    @name={{@name}}
+    @size={{or @size "md"}}
+    @color={{@color}}
+  />
+  <span class="avatar-text">
+    <span class="avatar-name">{{@name}}</span>
+    {{#if @sub}}
+      <span class="avatar-sub">{{@sub}}</span>
+    {{/if}}
+  </span>
+</span>

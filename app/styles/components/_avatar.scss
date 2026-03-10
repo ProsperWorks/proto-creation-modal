@@ -1,0 +1,104 @@
+// ============================================================
+// Copper Design System — Avatar Component
+// Profile image circles with initials fallback
+// ============================================================
+
+@use '../variables' as *;
+
+// ------------------------------------------------------------
+// Base avatar
+// ------------------------------------------------------------
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-full;
+
+  background-color: $grape-3;
+  color: $grape-6;
+  font-size: $font-size-1;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+}
+
+// ------------------------------------------------------------
+// Size modifiers  (matches Figma: 16 | 20 | 24 | 32 | 40 | 48 | 56 | 64)
+// ------------------------------------------------------------
+
+.avatar-2xs { width: 16px; height: 16px; font-size: $font-size-0; }
+.avatar-xs  { width: 20px; height: 20px; font-size: $font-size-0; }
+.avatar-sm  { width: 24px; height: 24px; font-size: $font-size-0; }
+.avatar-md  { width: 32px; height: 32px; font-size: $font-size-1; }  // default
+.avatar-lg  { width: 40px; height: 40px; font-size: $font-size-2; }
+.avatar-xl  { width: 48px; height: 48px; font-size: $font-size-3; }
+.avatar-3xl { width: 56px; height: 56px; font-size: $font-size-4; }
+.avatar-2xl { width: 64px; height: 64px; font-size: $font-size-4; }
+
+// ------------------------------------------------------------
+// Color variants for initials avatars
+// Applied procedurally based on user/entity
+// ------------------------------------------------------------
+
+.avatar-grape   { background-color: $grape-3;  color: $grape-6; }
+.avatar-indigo  { background-color: $indigo-0; color: $indigo-9; }
+.avatar-green   { background-color: $green-0;  color: #047a48; }
+.avatar-red     { background-color: $red-0;    color: $red-7; }
+.avatar-grey    { background-color: $grey-3;   color: $black-2; }
+
+// ------------------------------------------------------------
+// Avatar group — overlapping row of avatars
+// ------------------------------------------------------------
+
+.avatar-group {
+  display: inline-flex;
+  flex-direction: row-reverse; // so first avatar is on top
+
+  .avatar {
+    border: 2px solid $white;
+    margin-left: -8px;
+
+    &:last-child { margin-left: 0; }
+  }
+}
+
+// ------------------------------------------------------------
+// Avatar with text — horizontal pairing of avatar + name/email
+// ------------------------------------------------------------
+
+.avatar-with-text {
+  display: inline-flex;
+  align-items: center;
+  gap: $scale-2;
+
+  .avatar-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .avatar-name {
+    font-size: $font-size-2;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    line-height: 1;
+  }
+
+  .avatar-sub {
+    font-size: $font-size-1;
+    color: $color-text-secondary;
+    line-height: 1;
+  }
+}

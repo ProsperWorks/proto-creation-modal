@@ -1,0 +1,247 @@
+{{page-title "Buttons — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Buttons</h1>
+    <p class="docs-page-description">
+      Buttons trigger actions. Choose the variant based on hierarchy — use one primary action per section.
+    </p>
+  </header>
+
+  {{!-- Variants --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Variants</h2>
+    <div class="docs-canvas">
+      <Cu::Button @variant="primary">Primary</Cu::Button>
+      <Cu::Button @variant="secondary">Secondary</Cu::Button>
+      <Cu::Button @variant="ghost">Ghost</Cu::Button>
+      <Cu::Button @variant="destructive">Destructive</Cu::Button>
+      <Cu::Button @variant="link">Link button</Cu::Button>
+    </div>
+    <div class="docs-code">
+      <code>&lt;Cu::Button @variant="primary"&gt;Primary&lt;/Cu::Button&gt;
+&lt;Cu::Button @variant="secondary"&gt;Secondary&lt;/Cu::Button&gt;
+&lt;Cu::Button @variant="ghost"&gt;Ghost&lt;/Cu::Button&gt;
+&lt;Cu::Button @variant="destructive"&gt;Destructive&lt;/Cu::Button&gt;
+&lt;Cu::Button @variant="link"&gt;Link button&lt;/Cu::Button&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Icon options --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Icon options</h2>
+    <p class="docs-section-description">
+      Place <code class="docs-inline-code">&lt;Cu::Icon&gt;</code> before or after the label inside the button yield.
+      The button's <code class="docs-inline-code">gap</code> and <code class="docs-inline-code">align-items: center</code> handle spacing automatically.
+    </p>
+
+    <p class="docs-canvas-label">Combinations</p>
+    <div class="docs-canvas">
+      {{!-- 1: label only --}}
+      <Cu::Button @variant="primary">Label</Cu::Button>
+
+      {{!-- 2: leading icon + label --}}
+      <Cu::Button @variant="primary">
+        <Cu::Icon @name="add-circle" @size={{4}} @color="white" />
+        Label
+      </Cu::Button>
+
+      {{!-- 3: label + trailing chevron --}}
+      <Cu::Button @variant="primary">
+        Label
+        <Cu::Icon @name="chevron-down" @size={{4}} @color="white" />
+      </Cu::Button>
+
+      {{!-- 4: leading icon + label + trailing chevron --}}
+      <Cu::Button @variant="primary">
+        <Cu::Icon @name="add-circle" @size={{4}} @color="white" />
+        Label
+        <Cu::Icon @name="chevron-down" @size={{4}} @color="white" />
+      </Cu::Button>
+    </div>
+
+    <p class="docs-canvas-label">Across variants</p>
+    <div class="docs-canvas">
+      <Cu::Button @variant="secondary">
+        <Cu::Icon @name="add-circle" @size={{4}} />
+        Label
+        <Cu::Icon @name="chevron-down" @size={{4}} />
+      </Cu::Button>
+      <Cu::Button @variant="ghost">
+        <Cu::Icon @name="add-circle" @size={{4}} />
+        Label
+        <Cu::Icon @name="chevron-down" @size={{4}} />
+      </Cu::Button>
+      <Cu::Button @variant="destructive">
+        <Cu::Icon @name="add-circle" @size={{4}} @color="white" />
+        Label
+        <Cu::Icon @name="chevron-down" @size={{4}} @color="white" />
+      </Cu::Button>
+    </div>
+
+    <div class="docs-code">
+      <code>{{!-- Leading icon --}}
+&lt;Cu::Button @variant="primary"&gt;
+  &lt;Cu::Icon @name="add-circle" @size={{4}} @color="white" /&gt;
+  Create
+&lt;/Cu::Button&gt;
+
+{{!-- Trailing chevron (disclosure) --}}
+&lt;Cu::Button @variant="secondary"&gt;
+  Actions
+  &lt;Cu::Icon @name="chevron-down" @size={{4}} /&gt;
+&lt;/Cu::Button&gt;
+
+{{!-- Both --}}
+&lt;Cu::Button @variant="primary"&gt;
+  &lt;Cu::Icon @name="add-circle" @size={{4}} @color="white" /&gt;
+  Create
+  &lt;Cu::Icon @name="chevron-down" @size={{4}} @color="white" /&gt;
+&lt;/Cu::Button&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Sizes --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Sizes</h2>
+    <div class="docs-canvas">
+      <Cu::Button @variant="primary" @size="sm">Small</Cu::Button>
+      <Cu::Button @variant="primary">Medium (default)</Cu::Button>
+      <Cu::Button @variant="primary" @size="lg">Large</Cu::Button>
+    </div>
+    <div class="docs-code">
+      <code>&lt;Cu::Button @size="sm"&gt;Small&lt;/Cu::Button&gt;
+&lt;Cu::Button&gt;Medium (default)&lt;/Cu::Button&gt;
+&lt;Cu::Button @size="lg"&gt;Large&lt;/Cu::Button&gt;</code>
+    </div>
+  </div>
+
+  {{!-- States --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">States</h2>
+    <div class="docs-canvas">
+      <Cu::Button @variant="primary">Default</Cu::Button>
+      <Cu::Button @variant="primary" @disabled={{true}}>Disabled</Cu::Button>
+      <Cu::Button @variant="secondary">Default</Cu::Button>
+      <Cu::Button @variant="secondary" @disabled={{true}}>Disabled</Cu::Button>
+    </div>
+  </div>
+
+  {{!-- Icon buttons --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Icon buttons</h2>
+    <p class="docs-section-description">
+      Square buttons for icon-only actions. Use <code class="docs-inline-code">@iconOnly={{true}}</code> to
+      apply square sizing and the proportionally larger corner radius from the design spec.
+    </p>
+
+    {{!-- Variants --}}
+    <p class="docs-canvas-label">Variants</p>
+    <div class="docs-canvas">
+      <Cu::Button @variant="primary" @iconOnly={{true}}>
+        <Cu::Icon @name="edit" @size={{4}} @color="white" />
+      </Cu::Button>
+      <Cu::Button @variant="secondary" @iconOnly={{true}}>
+        <Cu::Icon @name="edit" @size={{4}} />
+      </Cu::Button>
+      <Cu::Button @variant="ghost" @iconOnly={{true}}>
+        <Cu::Icon @name="edit" @size={{4}} />
+      </Cu::Button>
+      <Cu::Button @variant="destructive" @iconOnly={{true}}>
+        <Cu::Icon @name="trash-can" @size={{4}} @color="white" />
+      </Cu::Button>
+    </div>
+
+    {{!-- Sizes --}}
+    <p class="docs-canvas-label">Sizes</p>
+    <div class="docs-canvas" style="align-items: flex-end; gap: 12px;">
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Button @variant="primary" @size="sm" @iconOnly={{true}}>
+          <Cu::Icon @name="plus" @size={{3}} @color="white" />
+        </Cu::Button>
+        <span class="docs-canvas-size-label">sm · 24px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Button @variant="primary" @iconOnly={{true}}>
+          <Cu::Icon @name="plus" @size={{4}} @color="white" />
+        </Cu::Button>
+        <span class="docs-canvas-size-label">md · 32px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Button @variant="primary" @size="lg" @iconOnly={{true}}>
+          <Cu::Icon @name="plus" @size={{5}} @color="white" />
+        </Cu::Button>
+        <span class="docs-canvas-size-label">lg · 40px</span>
+      </div>
+    </div>
+
+    {{!-- Disabled --}}
+    <p class="docs-canvas-label">Disabled</p>
+    <div class="docs-canvas">
+      <Cu::Button @variant="primary" @iconOnly={{true}} @disabled={{true}}>
+        <Cu::Icon @name="edit" @size={{4}} @color="white" />
+      </Cu::Button>
+      <Cu::Button @variant="secondary" @iconOnly={{true}} @disabled={{true}}>
+        <Cu::Icon @name="edit" @size={{4}} />
+      </Cu::Button>
+      <Cu::Button @variant="ghost" @iconOnly={{true}} @disabled={{true}}>
+        <Cu::Icon @name="edit" @size={{4}} />
+      </Cu::Button>
+      <Cu::Button @variant="destructive" @iconOnly={{true}} @disabled={{true}}>
+        <Cu::Icon @name="trash-can" @size={{4}} @color="white" />
+      </Cu::Button>
+    </div>
+
+    <div class="docs-code">
+      <code>{{!-- Default (medium) --}}
+&lt;Cu::Button @variant="primary" @iconOnly={{true}}&gt;
+  &lt;Cu::Icon @name="edit" @size={{4}} @color="white" /&gt;
+&lt;/Cu::Button&gt;
+
+{{!-- Small --}}
+&lt;Cu::Button @variant="secondary" @size="sm" @iconOnly={{true}}&gt;
+  &lt;Cu::Icon @name="plus" @size={{3}} /&gt;
+&lt;/Cu::Button&gt;
+
+{{!-- Large, destructive --}}
+&lt;Cu::Button @variant="destructive" @size="lg" @iconOnly={{true}}&gt;
+  &lt;Cu::Icon @name="trash-can" @size={{5}} @color="white" /&gt;
+&lt;/Cu::Button&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Button group --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Button group</h2>
+    <p class="docs-section-description">Connected set of buttons sharing a border.</p>
+    <div class="docs-canvas">
+      <div class="btn-group">
+        <button class="btn btn-secondary">List</button>
+        <button class="btn btn-secondary">Board</button>
+        <button class="btn btn-secondary">Calendar</button>
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;div class="btn-group"&gt;
+  &lt;button class="btn btn-secondary"&gt;List&lt;/button&gt;
+  &lt;button class="btn btn-secondary"&gt;Board&lt;/button&gt;
+  &lt;button class="btn btn-secondary"&gt;Calendar&lt;/button&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Props --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Props</h2>
+    <table class="docs-prop-table">
+      <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="prop-name">@variant</td><td class="prop-type">string</td><td class="prop-default">'primary'</td><td>'primary' | 'secondary' | 'ghost' | 'destructive' | 'link'</td></tr>
+        <tr><td class="prop-name">@size</td><td class="prop-type">string</td><td class="prop-default">'md'</td><td>'sm' | 'md' | 'lg'</td></tr>
+        <tr><td class="prop-name">@disabled</td><td class="prop-type">boolean</td><td class="prop-default">false</td><td>Disables the button</td></tr>
+        <tr><td class="prop-name">@type</td><td class="prop-type">string</td><td class="prop-default">'button'</td><td>HTML button type</td></tr>
+        <tr><td class="prop-name">@iconOnly</td><td class="prop-type">boolean</td><td class="prop-default">false</td><td>Square aspect for icon buttons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

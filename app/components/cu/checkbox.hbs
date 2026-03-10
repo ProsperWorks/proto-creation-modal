@@ -1,0 +1,27 @@
+{{!--
+  cu/checkbox — Styled checkbox with label
+
+  @arg label     {string}  Label text displayed next to the checkbox
+  @arg checked   {boolean} Checked state
+  @arg onChange  {action}  Called with new boolean value on change
+  @arg disabled  {boolean} Disabled state
+  @arg id        {string}  HTML id (for label association)
+
+  Usage:
+    <Cu::Checkbox @label="Accept terms" @checked={{this.accepted}} @onChange={{this.toggle}} />
+--}}
+
+<label class="checkbox-wrapper" ...attributes>
+  <input
+    type="checkbox"
+    id={{@id}}
+    class="checkbox"
+    checked={{@checked}}
+    disabled={{@disabled}}
+    {{on "change" this.handleChange}}
+  />
+  {{#if @label}}
+    <span class="checkbox-label">{{@label}}</span>
+  {{/if}}
+  {{yield}}
+</label>

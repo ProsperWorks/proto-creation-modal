@@ -1,0 +1,29 @@
+{{!--
+  cu/badge — Numeric count indicator
+  Typically used on icons or avatars to show unread/notification count
+
+  @arg count    {number}  The number to display
+  @arg variant  {string}  '' (brand, default) | 'success' | 'danger' | 'warning'
+  @arg max      {number}  Clamp display at this value, e.g. max=99 shows "99+"
+
+  Usage:
+    <Cu::Badge @count={{5}} />
+    <Cu::Badge @count={{count}} @max={{99}} @variant="danger" />
+--}}
+
+<span
+  class={{concat
+    "badge"
+    (if (eq @variant "success") " badge-success")
+    (if (eq @variant "danger")  " badge-danger")
+    (if (eq @variant "warning") " badge-warning")
+    (if @class (concat " " @class))
+  }}
+  ...attributes
+>
+  {{#if (and @max (gt @count @max))}}
+    {{@max}}+
+  {{else}}
+    {{@count}}
+  {{/if}}
+</span>

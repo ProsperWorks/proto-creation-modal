@@ -1,0 +1,165 @@
+{{page-title "Tags & Badges — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Tags &amp; Badges</h1>
+    <p class="docs-page-description">
+      Tags label content with color-coded categories. Pills represent selected people or entities.
+      Badges show numeric counts on icons or avatars.
+    </p>
+  </header>
+
+  {{!-- Tag --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Tag</h2>
+    <p class="docs-section-description">Color-coded labels for categories, statuses, and attributes.</p>
+
+    <p class="docs-canvas-label">Default size (24px)</p>
+    <div class="docs-canvas">
+      <Cu::Tag @color="grape">Grape</Cu::Tag>
+      <Cu::Tag @color="indigo">Indigo</Cu::Tag>
+      <Cu::Tag @color="purple">Purple</Cu::Tag>
+      <Cu::Tag @color="pink">Pink</Cu::Tag>
+      <Cu::Tag @color="red">Red</Cu::Tag>
+      <Cu::Tag @color="teal">Teal</Cu::Tag>
+      <Cu::Tag @color="green">Green</Cu::Tag>
+      <Cu::Tag @color="yellow">Yellow</Cu::Tag>
+      <Cu::Tag @color="ghost">Ghost</Cu::Tag>
+      <Cu::Tag @color="grey">Grey</Cu::Tag>
+    </div>
+
+    <p class="docs-canvas-label">Small (20px)</p>
+    <div class="docs-canvas">
+      <Cu::Tag @color="grape" @size="sm">Grape</Cu::Tag>
+      <Cu::Tag @color="indigo" @size="sm">Indigo</Cu::Tag>
+      <Cu::Tag @color="purple" @size="sm">Purple</Cu::Tag>
+      <Cu::Tag @color="pink" @size="sm">Pink</Cu::Tag>
+      <Cu::Tag @color="red" @size="sm">Red</Cu::Tag>
+      <Cu::Tag @color="teal" @size="sm">Teal</Cu::Tag>
+      <Cu::Tag @color="green" @size="sm">Green</Cu::Tag>
+      <Cu::Tag @color="yellow" @size="sm">Yellow</Cu::Tag>
+      <Cu::Tag @color="ghost" @size="sm">Ghost</Cu::Tag>
+      <Cu::Tag @color="grey" @size="sm">Grey</Cu::Tag>
+    </div>
+
+    <p class="docs-canvas-label">Dismissible</p>
+    <div class="docs-canvas">
+      <Cu::Tag @color="grape" @dismissible={{true}}>Grape</Cu::Tag>
+      <Cu::Tag @color="indigo" @dismissible={{true}}>Indigo</Cu::Tag>
+      <Cu::Tag @color="green" @dismissible={{true}}>Green</Cu::Tag>
+      <Cu::Tag @color="red" @dismissible={{true}}>Red</Cu::Tag>
+      <Cu::Tag @color="ghost" @dismissible={{true}}>Ghost</Cu::Tag>
+    </div>
+
+    <div class="docs-code">
+      <code>{{!-- Default size --}}
+&lt;Cu::Tag @color="green"&gt;Active&lt;/Cu::Tag&gt;
+
+{{!-- Small --}}
+&lt;Cu::Tag @color="grape" @size="sm"&gt;Label&lt;/Cu::Tag&gt;
+
+{{!-- Dismissible --}}
+&lt;Cu::Tag @color="red" @dismissible={{true}} @onDismiss={{"{{"}}this.removeTag{{"}}"}}&gt;Urgent&lt;/Cu::Tag&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Pill --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Pill</h2>
+    <p class="docs-section-description">
+      Compact chip combining an avatar and a name. Used for selected contacts, assignees, and filter tokens.
+    </p>
+
+    <p class="docs-canvas-label">Variants</p>
+    <div class="docs-canvas">
+      <Cu::Pill @initials="JD" @name="Jane Doe" />
+      <Cu::Pill @initials="MK" @name="Mark Kim" @color="green" />
+      <Cu::Pill @initials="AL" @name="Ava Lee" @dismissible={{true}} />
+    </div>
+
+    <p class="docs-canvas-label">Sizes</p>
+    <div class="docs-canvas" style="align-items: flex-end; gap: 16px;">
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Pill @initials="JD" @name="Jane Doe" />
+        <span class="docs-canvas-size-label">default · 32px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Pill @initials="JD" @name="Jane Doe" @size="sm" />
+        <span class="docs-canvas-size-label">sm · 24px</span>
+      </div>
+      <div class="d-flex flex-col items-center gap-2">
+        <Cu::Pill @initials="JD" @name="Jane Doe" @size="xs" />
+        <span class="docs-canvas-size-label">xs · 20px</span>
+      </div>
+    </div>
+
+    <div class="docs-code">
+      <code>{{!-- Basic --}}
+&lt;Cu::Pill @initials="JD" @name="Jane Doe" /&gt;
+
+{{!-- With image --}}
+&lt;Cu::Pill @src="/avatar.jpg" @name="Mark Kim" /&gt;
+
+{{!-- Dismissible --}}
+&lt;Cu::Pill @initials="AL" @name="Ava Lee" @dismissible={{true}} @onDismiss={{"{{"}}this.remove{{"}}"}}/&gt;
+
+{{!-- Small --}}
+&lt;Cu::Pill @initials="JD" @name="Jane Doe" @size="sm" /&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Badges --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Badge</h2>
+    <p class="docs-section-description">Numeric count indicators placed on icons or navigation items.</p>
+    <div class="docs-canvas">
+      <Cu::Badge @count={{3}} />
+      <Cu::Badge @count={{12}} @variant="success" />
+      <Cu::Badge @count={{5}} @variant="danger" />
+      <Cu::Badge @count={{99}} @variant="warning" />
+      <Cu::Badge @count={{150}} @max={{99}} />
+    </div>
+    <div class="docs-code">
+      <code>&lt;Cu::Badge @count={{"{{"}}unreadCount{{"}}"}} /&gt;
+&lt;Cu::Badge @count={{"{{"}}count{{"}}"}} @max={{"{{"}}99{{"}}"}} @variant="danger" /&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Props --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Tag props</h2>
+    <table class="docs-prop-table">
+      <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="prop-name">@color</td><td class="prop-type">string</td><td class="prop-default">'grape'</td><td>'grape' | 'indigo' | 'purple' | 'pink' | 'red' | 'teal' | 'green' | 'yellow' | 'ghost' | 'grey'</td></tr>
+        <tr><td class="prop-name">@size</td><td class="prop-type">string</td><td class="prop-default">''</td><td>'' (24px) | 'sm' (20px)</td></tr>
+        <tr><td class="prop-name">@dismissible</td><td class="prop-type">boolean</td><td class="prop-default">false</td><td>Shows remove button</td></tr>
+        <tr><td class="prop-name">@onDismiss</td><td class="prop-type">action</td><td class="prop-default">—</td><td>Called on dismiss click</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="docs-section-title" style="margin-top: 24px;">Pill props</h2>
+    <table class="docs-prop-table">
+      <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="prop-name">@name</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Display label</td></tr>
+        <tr><td class="prop-name">@initials</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Avatar initials fallback</td></tr>
+        <tr><td class="prop-name">@src</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Avatar image URL</td></tr>
+        <tr><td class="prop-name">@color</td><td class="prop-type">string</td><td class="prop-default">'indigo'</td><td>Avatar color when no image</td></tr>
+        <tr><td class="prop-name">@size</td><td class="prop-type">string</td><td class="prop-default">'default'</td><td>'default' (32px) | 'sm' (24px) | 'xs' (20px)</td></tr>
+        <tr><td class="prop-name">@dismissible</td><td class="prop-type">boolean</td><td class="prop-default">false</td><td>Shows remove button</td></tr>
+        <tr><td class="prop-name">@onDismiss</td><td class="prop-type">action</td><td class="prop-default">—</td><td>Called on dismiss click</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="docs-section-title" style="margin-top: 24px;">Badge props</h2>
+    <table class="docs-prop-table">
+      <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="prop-name">@count</td><td class="prop-type">number</td><td class="prop-default">—</td><td>Numeric value to display</td></tr>
+        <tr><td class="prop-name">@variant</td><td class="prop-type">string</td><td class="prop-default">''</td><td>'' | 'success' | 'danger' | 'warning'</td></tr>
+        <tr><td class="prop-name">@max</td><td class="prop-type">number</td><td class="prop-default">—</td><td>Clamp at this value (shows "99+")</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,171 @@
+{{page-title "Overlays — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Overlays</h1>
+    <p class="docs-page-description">
+      Modal dialogs, dropdown menus, alerts, and toast notifications.
+      Dropdowns and modals use the <code class="docs-inline-code">.dropdown</code> and <code class="docs-inline-code">.modal</code> SCSS classes.
+    </p>
+  </header>
+
+  {{!-- Tooltip --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Tooltip</h2>
+    <p class="docs-section-description">
+      Dark label that appears on hover or focus. Add <code class="docs-inline-code">data-tooltip="text"</code> to any element, or use <code class="docs-inline-code">&lt;Cu::Tooltip&gt;</code>.
+    </p>
+
+    <p class="docs-canvas-label">Placement</p>
+    <div class="docs-canvas" style="gap: 40px; padding: 48px 24px;">
+      <Cu::Tooltip @text="Top (default)">
+        <button class="btn btn-secondary btn-sm">Hover me</button>
+      </Cu::Tooltip>
+      <Cu::Tooltip @text="Bottom tooltip" @position="bottom">
+        <button class="btn btn-secondary btn-sm">Bottom</button>
+      </Cu::Tooltip>
+      <Cu::Tooltip @text="Left tooltip" @position="left">
+        <button class="btn btn-secondary btn-sm">Left</button>
+      </Cu::Tooltip>
+      <Cu::Tooltip @text="Right tooltip" @position="right">
+        <button class="btn btn-secondary btn-sm">Right</button>
+      </Cu::Tooltip>
+    </div>
+
+    <p class="docs-canvas-label">On icon buttons</p>
+    <div class="docs-canvas" style="gap: 12px; padding: 40px 24px;">
+      <Cu::Tooltip @text="Edit">
+        <button class="btn btn-secondary btn-sm btn-icon-only" aria-label="Edit">
+          <Cu::Icon @name="edit" @size={{4}} />
+        </button>
+      </Cu::Tooltip>
+      <Cu::Tooltip @text="Delete">
+        <button class="btn btn-destructive btn-sm btn-icon-only" aria-label="Delete">
+          <Cu::Icon @name="trash-can" @size={{4}} />
+        </button>
+      </Cu::Tooltip>
+      <Cu::Tooltip @text="Copy link">
+        <button class="btn btn-secondary btn-sm btn-icon-only" aria-label="Copy link">
+          <Cu::Icon @name="copy" @size={{4}} />
+        </button>
+      </Cu::Tooltip>
+      <Cu::Tooltip @text="Share">
+        <button class="btn btn-secondary btn-sm btn-icon-only" aria-label="Share">
+          <Cu::Icon @name="share" @size={{4}} />
+        </button>
+      </Cu::Tooltip>
+    </div>
+
+    <div class="docs-code">
+      <code>{{!-- Via component --}}
+&lt;Cu::Tooltip @text="Edit record"&gt;
+  &lt;button class="btn btn-secondary btn-sm"&gt;Edit&lt;/button&gt;
+&lt;/Cu::Tooltip&gt;
+
+{{!-- Via attribute (no component needed) --}}
+&lt;button data-tooltip="Edit record" class="btn btn-secondary"&gt;Edit&lt;/button&gt;
+
+{{!-- Placement variants --}}
+&lt;Cu::Tooltip @text="Bottom" @position="bottom"&gt;...&lt;/Cu::Tooltip&gt;
+&lt;Cu::Tooltip @text="Left"   @position="left"&gt;...&lt;/Cu::Tooltip&gt;
+&lt;Cu::Tooltip @text="Right"  @position="right"&gt;...&lt;/Cu::Tooltip&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Alerts --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Alerts</h2>
+    <p class="docs-section-description">Inline contextual messages inside a page.</p>
+    <div class="docs-canvas docs-canvas-block">
+      <Cu::Alert @variant="info" @title="Note">This record was last updated 3 days ago.</Cu::Alert>
+      <Cu::Alert @variant="success" @title="Saved">Your changes have been saved successfully.</Cu::Alert>
+      <Cu::Alert @variant="warning" @title="Heads up">This deal closes in 2 days.</Cu::Alert>
+      <Cu::Alert @variant="danger" @title="Error">Failed to sync. Please try again.</Cu::Alert>
+    </div>
+    <div class="docs-code">
+      <code>&lt;Cu::Alert @variant="success" @title="Saved"&gt;
+  Your changes have been saved.
+&lt;/Cu::Alert&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Dropdown --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Dropdown menu</h2>
+    <p class="docs-section-description">
+      Static markup demo — implement open/close state in your controller or component.
+    </p>
+    <div class="docs-canvas" style="min-height: 200px; align-items: flex-start;">
+      <div class="dropdown" style="position: relative;">
+        <button class="btn btn-secondary">Actions ▾</button>
+        <div class="dropdown-panel" style="position: relative; top: 8px; display: block;">
+          <div class="dropdown-header">Record</div>
+          <a href="#" class="dropdown-item">Edit</a>
+          <a href="#" class="dropdown-item">Duplicate</a>
+          <a href="#" class="dropdown-item">Share</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item is-destructive">Delete</a>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;div class="dropdown-panel"&gt;
+  &lt;div class="dropdown-header"&gt;Record&lt;/div&gt;
+  &lt;a href="#" class="dropdown-item"&gt;Edit&lt;/a&gt;
+  &lt;div class="dropdown-divider"&gt;&lt;/div&gt;
+  &lt;a href="#" class="dropdown-item is-destructive"&gt;Delete&lt;/a&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Modal --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Modal</h2>
+    <p class="docs-section-description">Static markup demo — use the SCSS classes in your component. The backdrop sits at z-index 300.</p>
+    <div class="docs-canvas" style="background: rgba(25,9,47,0.4); min-height: 300px; align-items: center; justify-content: center; border-radius: 8px;">
+      <div class="modal" style="position: relative; z-index: 1; max-width: 420px;">
+        <div class="modal-header">
+          <h2 class="modal-title">Confirm delete</h2>
+          <button class="modal-close" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          Are you sure you want to delete <strong>Jane Doe</strong>? This action cannot be undone.
+        </div>
+        <div class="modal-footer">
+          <Cu::Button @variant="secondary" @size="sm">Cancel</Cu::Button>
+          <Cu::Button @variant="destructive" @size="sm">Delete</Cu::Button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code">
+      <code>&lt;!-- Backdrop --&gt;
+&lt;div class="modal-backdrop"&gt;
+  &lt;div class="modal"&gt;
+    &lt;div class="modal-header"&gt;...&lt;/div&gt;
+    &lt;div class="modal-body"&gt;...&lt;/div&gt;
+    &lt;div class="modal-footer"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code>
+    </div>
+  </div>
+
+  {{!-- Toast --}}
+  <div class="docs-section">
+    <h2 class="docs-section-title">Toast notifications</h2>
+    <p class="docs-section-description">Floating notifications in the bottom-right corner.</p>
+    <div class="docs-canvas docs-canvas-block" style="background: #f6f6f6;">
+      <div class="toast">
+        <span class="toast-message">Record saved successfully.</span>
+      </div>
+      <div class="toast toast-success">
+        <span class="toast-message">Deal marked as won!</span>
+      </div>
+      <div class="toast toast-danger">
+        <span class="toast-message">Failed to sync with CRM.</span>
+      </div>
+      <div class="toast toast-warning">
+        <span class="toast-message">Trial expires in 3 days.</span>
+      </div>
+    </div>
+  </div>
+</div>

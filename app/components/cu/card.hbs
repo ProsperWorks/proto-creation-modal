@@ -1,0 +1,57 @@
+{{!--
+  cu/card — Surface container for grouped content
+
+  @arg variant  {string}  '' (default, bordered) | 'elevated' | 'flat'
+  @arg title    {string}  Card header title (optional)
+  @arg subtitle {string}  Card header subtitle (optional)
+
+  Named blocks:
+    <:header>  Custom header content
+    <:body>    (default) Main content
+    <:footer>  Footer with actions
+
+  Usage:
+    <Cu::Card @title="Details">
+      <:body>Content here</:body>
+      <:footer>
+        <Cu::Button @variant="primary">Save</Cu::Button>
+      </:footer>
+    </Cu::Card>
+--}}
+
+<div
+  class={{concat
+    "card"
+    (if (eq @variant "elevated") " card-elevated")
+    (if (eq @variant "flat")     " card-flat")
+    (if @class (concat " " @class))
+  }}
+  ...attributes
+>
+  {{#if (has-block "header")}}
+    <div class="card-header">
+      {{yield to="header"}}
+    </div>
+  {{else if (or @title @subtitle)}}
+    <div class="card-header">
+      <div>
+        {{#if @title}}<h3 class="card-title">{{@title}}</h3>{{/if}}
+        {{#if @subtitle}}<p class="card-subtitle">{{@subtitle}}</p>{{/if}}
+      </div>
+    </div>
+  {{/if}}
+
+  <div class="card-body">
+    {{#if (has-block "body")}}
+      {{yield to="body"}}
+    {{else}}
+      {{yield}}
+    {{/if}}
+  </div>
+
+  {{#if (has-block "footer")}}
+    <div class="card-footer">
+      {{yield to="footer"}}
+    </div>
+  {{/if}}
+</div>

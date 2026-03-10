@@ -1,0 +1,139 @@
+{{page-title "Colors — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Colors</h1>
+    <p class="docs-page-description">
+      The full color palette sourced from Alloy Design System V2.1. All values are SCSS
+      variables in <code class="docs-inline-code">_variables.scss</code>. Dark-theme CSS custom
+      properties live in <code class="docs-inline-code">_dark-theme.scss</code> — activate with
+      <code class="docs-inline-code">data-theme="dark"</code> on <code class="docs-inline-code">&lt;html&gt;</code>.
+    </p>
+  </header>
+
+  {{!-- Light theme palette ------------------------------------------------}}
+  {{#each @model.scales as |scale|}}
+    <div class="docs-section" id="color-{{scale.id}}">
+      <h2 class="docs-section-title">{{scale.name}}</h2>
+      <p class="docs-section-description">{{scale.description}}</p>
+
+      <div class="color-swatch-grid">
+        {{#each scale.swatches as |swatch|}}
+          <div class="color-swatch">
+            <div class="swatch-block" style={{swatch.style}}></div>
+            <div class="swatch-name">{{swatch.name}}</div>
+            <div class="swatch-value">{{swatch.hex}}</div>
+          </div>
+        {{/each}}
+      </div>
+
+      {{#if scale.extras}}
+        <div class="docs-canvas-label">{{scale.extrasLabel}}</div>
+        <div class="color-swatch-grid">
+          {{#each scale.extras as |extra|}}
+            <div class="color-swatch">
+              <div class="swatch-block" style={{extra.style}}></div>
+              <div class="swatch-name">{{extra.name}}</div>
+              <div class="swatch-value">{{extra.hex}}</div>
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+  {{/each}}
+
+  {{!-- Dark theme palette -------------------------------------------------}}
+  <div class="docs-section" id="color-dark">
+    <h2 class="docs-section-title">Dark Theme</h2>
+    <p class="docs-section-description">
+      Chromatic scales are inverted in dark mode (0 = darkest, 9 = lightest). Green, yellow, and
+      red use shifted mid-range values for better contrast on dark surfaces.
+    </p>
+
+    <div class="color-dark-panel">
+      {{#each @model.darkScales as |scale|}}
+        <div class="color-dark-scale">
+          <div class="color-dark-scale-label">{{scale.name}}</div>
+
+          <div class="color-swatch-grid">
+            {{#each scale.swatches as |swatch|}}
+              <div class="color-swatch color-swatch--on-dark">
+                <div class="swatch-block" style={{swatch.style}}></div>
+                <div class="swatch-name">{{swatch.name}}</div>
+                <div class="swatch-value">{{swatch.hex}}</div>
+              </div>
+            {{/each}}
+          </div>
+
+          {{#if scale.extras}}
+            <div class="color-dark-scale-sublabel">{{scale.extrasLabel}}</div>
+            <div class="color-swatch-grid">
+              {{#each scale.extras as |extra|}}
+                <div class="color-swatch color-swatch--on-dark">
+                  <div class="swatch-block" style={{extra.style}}></div>
+                  <div class="swatch-name">{{extra.name}}</div>
+                  <div class="swatch-value">{{extra.hex}}</div>
+                </div>
+              {{/each}}
+            </div>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  </div>
+
+  {{!-- Semantic tokens ----------------------------------------------------}}
+  <div class="docs-section" id="color-semantic">
+    <h2 class="docs-section-title">Semantic tokens</h2>
+    <p class="docs-section-description">
+      Use semantic variables in components — never raw palette values. Declared at the bottom of
+      <code class="docs-inline-code">_variables.scss</code>.
+    </p>
+    <table class="docs-prop-table">
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Maps to</th>
+          <th>Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="3" class="docs-prop-table-group">Surfaces</td>
+        </tr>
+        <tr><td class="prop-name">$color-bg-page</td><td class="prop-type">$grey-2</td><td>App background</td></tr>
+        <tr><td class="prop-name">$color-bg-surface</td><td class="prop-type">$white</td><td>Card / panel surface</td></tr>
+        <tr><td class="prop-name">$color-bg-subtle</td><td class="prop-type">$grey-3</td><td>Subtle background</td></tr>
+        <tr><td class="prop-name">$color-bg-brand</td><td class="prop-type">$grapePurple</td><td>Primary action fill</td></tr>
+        <tr><td class="prop-name">$color-bg-brand-soft</td><td class="prop-type">$grape-0</td><td>Soft brand tint</td></tr>
+        <tr>
+          <td colspan="3" class="docs-prop-table-group">Text</td>
+        </tr>
+        <tr><td class="prop-name">$color-text-primary</td><td class="prop-type">$black-3</td><td>Primary text</td></tr>
+        <tr><td class="prop-name">$color-text-secondary</td><td class="prop-type">$black-2</td><td>Secondary / label text</td></tr>
+        <tr><td class="prop-name">$color-text-tertiary</td><td class="prop-type">$black-1</td><td>Placeholder / hint</td></tr>
+        <tr><td class="prop-name">$color-text-disabled</td><td class="prop-type">$grey-5</td><td>Disabled text</td></tr>
+        <tr><td class="prop-name">$color-text-on-brand</td><td class="prop-type">$white</td><td>Text on brand fill</td></tr>
+        <tr><td class="prop-name">$color-text-link</td><td class="prop-type">$grapePurple</td><td>Link text</td></tr>
+        <tr>
+          <td colspan="3" class="docs-prop-table-group">Borders</td>
+        </tr>
+        <tr><td class="prop-name">$color-border-default</td><td class="prop-type">$grey-4</td><td>Default border</td></tr>
+        <tr><td class="prop-name">$color-border-strong</td><td class="prop-type">$black-2</td><td>Strong / emphasis border</td></tr>
+        <tr><td class="prop-name">$color-border-brand</td><td class="prop-type">$grapePurple</td><td>Focus / active border</td></tr>
+        <tr><td class="prop-name">$color-border-disabled</td><td class="prop-type">$grey-5</td><td>Disabled border</td></tr>
+        <tr>
+          <td colspan="3" class="docs-prop-table-group">Status</td>
+        </tr>
+        <tr><td class="prop-name">$color-success</td><td class="prop-type">$green-7</td><td>Success indicator</td></tr>
+        <tr><td class="prop-name">$color-success-bg</td><td class="prop-type">$green-0</td><td>Success background tint</td></tr>
+        <tr><td class="prop-name">$color-warning</td><td class="prop-type">$yellow-7</td><td>Warning indicator</td></tr>
+        <tr><td class="prop-name">$color-warning-bg</td><td class="prop-type">$yellow-0</td><td>Warning background tint</td></tr>
+        <tr><td class="prop-name">$color-danger</td><td class="prop-type">$red-7</td><td>Error / destructive</td></tr>
+        <tr><td class="prop-name">$color-danger-bg</td><td class="prop-type">$red-0</td><td>Error background tint</td></tr>
+        <tr><td class="prop-name">$color-info</td><td class="prop-type">$indigo-5</td><td>Info indicator</td></tr>
+        <tr><td class="prop-name">$color-info-bg</td><td class="prop-type">$indigo-0</td><td>Info background tint</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

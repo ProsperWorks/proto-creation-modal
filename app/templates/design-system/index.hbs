@@ -1,0 +1,57 @@
+{{page-title "Overview — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Design System</h1>
+    <p class="docs-page-description">
+      A component library and style reference built on the Alloy Design System V2.1.
+      Browse the foundation tokens or jump straight to components.
+    </p>
+  </header>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Getting started</h2>
+    <p class="docs-section-description">
+      All styles are in <code class="docs-inline-code">app/styles/</code>.
+      Import the base stylesheet and use the utility classes or component SCSS classes directly
+      in your Handlebars templates.
+    </p>
+
+    <div class="docs-code">
+      <code>{{!-- In any template --}}
+&lt;Cu::Button @variant="primary"&gt;Save changes&lt;/Cu::Button&gt;
+
+{{!-- Or plain HTML with SCSS classes --}}
+&lt;button class="btn btn-primary"&gt;Save changes&lt;/button&gt;</code>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Design tokens</h2>
+    <p class="docs-section-description">
+      All raw values live in <code class="docs-inline-code">_variables.scss</code>.
+      Semantic aliases (surface, text, border, status) are defined at the bottom of the same file.
+    </p>
+    <div class="d-flex gap-3 flex-wrap">
+      <LinkTo @route="design-system.colors"     class="btn btn-secondary">Colors →</LinkTo>
+      <LinkTo @route="design-system.typography" class="btn btn-secondary">Typography →</LinkTo>
+      <LinkTo @route="design-system.spacing"    class="btn btn-secondary">Spacing →</LinkTo>
+      <LinkTo @route="design-system.icons"      class="btn btn-secondary">Icons →</LinkTo>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Components</h2>
+    <p class="docs-section-description">
+      Ember components live in <code class="docs-inline-code">app/components/cu/</code>.
+      All components are prefixed with <code class="docs-inline-code">Cu::</code> in templates.
+    </p>
+    <div class="d-flex gap-3 flex-wrap">
+      <LinkTo @route="design-system.components.buttons"    class="btn btn-secondary">Buttons →</LinkTo>
+      <LinkTo @route="design-system.components.tags"       class="btn btn-secondary">Tags →</LinkTo>
+      <LinkTo @route="design-system.components.forms"      class="btn btn-secondary">Forms →</LinkTo>
+      <LinkTo @route="design-system.components.avatars"    class="btn btn-secondary">Avatars →</LinkTo>
+      <LinkTo @route="design-system.components.tables"     class="btn btn-secondary">Tables →</LinkTo>
+    </div>
+  </div>
+</div>

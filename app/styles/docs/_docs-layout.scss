@@ -1,0 +1,639 @@
+// ============================================================
+// Copper Design System — Docs / Microsite Layout
+// ============================================================
+
+@use '../variables' as *;
+
+// ------------------------------------------------------------
+// Docs shell: sidebar + content area
+// ------------------------------------------------------------
+
+.docs-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $color-bg-page;
+}
+
+.docs-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+// ------------------------------------------------------------
+// Docs sidebar
+// ------------------------------------------------------------
+
+.docs-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: $white;
+  border-right: $border-width solid $color-border-default;
+  padding-bottom: $scale-6;
+}
+
+.docs-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: $scale-3;
+  padding: $scale-5 $scale-5 $scale-4;
+  border-bottom: $border-width solid $color-border-default;
+}
+
+.docs-logo {
+  width: 28px;
+  height: 28px;
+  background-color: $grape-purple;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $white;
+  font-size: $font-size-2;
+  font-weight: $font-weight-semibold;
+  flex-shrink: 0;
+}
+
+.docs-brand {
+  font-size: $font-size-2;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.2;
+
+  span {
+    display: block;
+    font-size: $font-size-1;
+    font-weight: $font-weight-regular;
+    color: $color-text-tertiary;
+  }
+}
+
+.docs-nav {
+  flex: 1;
+  padding: $scale-3 $scale-2;
+}
+
+.docs-nav-section {
+  padding: $scale-3 $scale-3 $scale-1;
+  font-size: $font-size-0;
+  font-weight: $font-weight-semibold;
+  color: $color-text-tertiary;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.docs-nav-item {
+  display: flex;
+  align-items: center;
+  padding: $scale-2 $scale-3;
+  border-radius: $radius-md;
+  font-size: $font-size-2;
+  font-weight: $font-weight-regular;
+  color: $color-text-secondary;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $grey-3;
+    color: $color-text-primary;
+  }
+
+  &.is-active {
+    background-color: $grape-0;
+    color: $grape-purple;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// ------------------------------------------------------------
+// Docs main content area
+// ------------------------------------------------------------
+
+.docs-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.docs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 $scale-8;
+  background-color: $white;
+  border-bottom: $border-width solid $color-border-default;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+}
+
+.docs-content {
+  flex: 1;
+  padding: $scale-8;
+  max-width: 1000px;
+}
+
+// ------------------------------------------------------------
+// Docs page header
+// ------------------------------------------------------------
+
+.docs-page-header {
+  margin-bottom: $scale-8;
+  padding-bottom: $scale-6;
+  border-bottom: $border-width solid $color-border-default;
+
+  .docs-page-title {
+    font-size: $font-size-8;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    letter-spacing: $letter-spacing-tight;
+    line-height: $line-height-tight;
+    margin-bottom: $scale-3;
+  }
+
+  .docs-page-description {
+    font-size: $font-size-3;
+    color: $color-text-secondary;
+    line-height: $line-height-base;
+    max-width: 640px;
+  }
+}
+
+// ------------------------------------------------------------
+// Docs section
+// ------------------------------------------------------------
+
+.docs-section {
+  margin-bottom: $scale-10;
+
+  .docs-section-title {
+    font-size: $font-size-5;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $scale-2;
+  }
+
+  .docs-section-description {
+    font-size: $font-size-2;
+    color: $color-text-secondary;
+    margin-bottom: $scale-5;
+    max-width: 560px;
+    line-height: $line-height-base;
+  }
+}
+
+// ------------------------------------------------------------
+// Docs canvas — the preview area for components
+// ------------------------------------------------------------
+
+.docs-canvas {
+  background-color: $white;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-lg;
+  padding: $scale-7;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $scale-4;
+  align-items: center;
+  margin-bottom: $scale-3;
+
+  &.docs-canvas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  &.docs-canvas-dark {
+    background-color: $black-3;
+    border-color: $black-2;
+  }
+
+  &.docs-canvas-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+// ------------------------------------------------------------
+// Docs code block
+// ------------------------------------------------------------
+
+.docs-code {
+  background-color: $black-3;
+  border-radius: $radius-lg;
+  padding: $scale-5;
+  margin-bottom: $scale-3;
+  overflow-x: auto;
+
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: $font-size-1;
+    color: $grape-3;
+    line-height: 1.7;
+    white-space: pre;
+  }
+}
+
+// Inline code
+.docs-inline-code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: $font-size-1;
+  background-color: $grape-0;
+  color: $grape-6;
+  padding: 2px $scale-2;
+  border-radius: $radius-sm;
+  border: $border-width solid $grape-3;
+}
+
+// ------------------------------------------------------------
+// Docs prop table — component API docs
+// ------------------------------------------------------------
+
+.docs-prop-table {
+  width: 100%;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  font-size: $font-size-2;
+
+  th, td {
+    padding: $scale-3 $scale-4;
+    text-align: left;
+    border-bottom: $border-width solid $color-border-default;
+  }
+
+  thead th {
+    background-color: $grey-2;
+    font-size: $font-size-1;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .prop-name {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    color: $grape-6;
+  }
+
+  .prop-type {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    color: $indigo-5;
+    font-size: $font-size-1;
+  }
+
+  .prop-default {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    color: $color-text-tertiary;
+    font-size: $font-size-1;
+  }
+
+  .docs-prop-table-group {
+    background-color: $grape-0;
+    font-size: $font-size-0;
+    font-weight: $font-weight-semibold;
+    color: $grape-5;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wide;
+    padding: $scale-2 $scale-4;
+  }
+}
+
+// ------------------------------------------------------------
+// Color swatch grid
+// ------------------------------------------------------------
+
+.color-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: $scale-3;
+}
+
+.color-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: $scale-1;
+
+  .swatch-block {
+    width: 100%;
+    height: 56px;
+    border-radius: $radius-md;
+    border: $border-width solid color-mix(in srgb, var(--black-3) 8%, transparent);
+  }
+
+  .swatch-name {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: $font-size-0;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+  }
+
+  .swatch-value {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: $font-size-0;
+    color: $color-text-tertiary;
+  }
+
+  // Dark surface variant
+  &.color-swatch--on-dark {
+    .swatch-block {
+      border-color: rgba(#ffffff, 0.12);
+    }
+
+    .swatch-name {
+      color: $grey-3;
+    }
+
+    .swatch-value {
+      color: $grey-5;
+    }
+  }
+}
+
+// Dark theme preview panel
+.color-dark-panel {
+  background-color: $black-3;
+  border-radius: $radius-lg;
+  padding: $scale-7;
+  display: flex;
+  flex-direction: column;
+  gap: $scale-8;
+}
+
+.color-dark-scale {
+  display: flex;
+  flex-direction: column;
+  gap: $scale-3;
+}
+
+.color-dark-scale-label {
+  font-size: $font-size-1;
+  font-weight: $font-weight-semibold;
+  color: $grey-5;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.color-dark-scale-sublabel {
+  font-size: $font-size-0;
+  font-weight: $font-weight-medium;
+  color: $grey-5;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+  margin-top: $scale-3;
+}
+
+// ------------------------------------------------------------
+// Typography specimen
+// ------------------------------------------------------------
+
+.type-specimen {
+  display: flex;
+  align-items: baseline;
+  gap: $scale-5;
+  padding: $scale-4 0;
+  border-bottom: $border-width solid $color-border-default;
+
+  &:last-child { border-bottom: none; }
+
+  .type-meta {
+    width: 120px;
+    flex-shrink: 0;
+    font-size: $font-size-1;
+    color: $color-text-tertiary;
+  }
+
+  .type-sample {
+    flex: 1;
+  }
+}
+
+// ------------------------------------------------------------
+// Canvas label — small heading above a preview area
+// ------------------------------------------------------------
+
+.docs-canvas-label {
+  font-size: $font-size-1;
+  font-weight: $font-weight-semibold;
+  color: $color-text-tertiary;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+  margin-bottom: $scale-2;
+  margin-top: $scale-5;
+
+  &:first-child { margin-top: 0; }
+}
+
+.docs-canvas-size-label {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: $font-size-0;
+  color: $color-text-tertiary;
+}
+
+// ------------------------------------------------------------
+// Icon grid — full icon reference page
+// ------------------------------------------------------------
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: $scale-2;
+}
+
+.icon-grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $scale-2;
+  padding: $scale-4 $scale-3;
+  border: $border-width solid $color-border-default;
+  border-radius: $radius-md;
+  background-color: $white;
+  transition: background-color 100ms ease, border-color 100ms ease;
+  cursor: default;
+
+  &:hover {
+    background-color: $grape-0;
+    border-color: $grape-4;
+
+    .icon-grid-name {
+      color: $grape-purple;
+    }
+  }
+}
+
+.icon-grid-name {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: $font-size-0;
+  color: $color-text-tertiary;
+  text-align: center;
+  line-height: 1.4;
+  word-break: break-all;
+  transition: color 100ms ease;
+}
+
+// Size demo row
+.icon-size-row {
+  display: flex;
+  align-items: center;
+  gap: $scale-4;
+}
+
+.icon-size-label {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: $font-size-1;
+  color: $color-text-tertiary;
+}
+
+// Color demo item
+.icon-color-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $scale-2;
+}
+
+.icon-color-label {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: $font-size-0;
+  color: $color-text-tertiary;
+}
+
+// ------------------------------------------------------------
+// Shadow tiles — elevation showcase
+// ------------------------------------------------------------
+
+.shadow-tile-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: $scale-5;
+  padding: $scale-8 $scale-7;
+  background-color: $grey-2;
+  border-radius: $radius-lg;
+  border: $border-width solid $color-border-default;
+  margin-bottom: $scale-3;
+}
+
+.shadow-tile {
+  display: flex;
+  flex-direction: column;
+  gap: $scale-3;
+}
+
+.shadow-tile-card {
+  width: 100%;
+  height: 80px;
+  background-color: $white;
+  border-radius: $radius-xl;
+}
+
+.shadow-tile-name {
+  font-size: $font-size-2;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.shadow-tile-token {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: $font-size-0;
+  color: $grape-5;
+}
+
+.shadow-tile-desc {
+  font-size: $font-size-1;
+  color: $color-text-tertiary;
+  line-height: 1.5;
+}
+
+// Focus ring demo
+.shadow-focus-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: $scale-4;
+  flex-wrap: wrap;
+}
+
+.shadow-focus-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $scale-3;
+
+  .shadow-focus-element {
+    height: 36px;
+    padding: 0 $scale-4;
+    border: $border-width solid $color-border-default;
+    border-radius: $radius-md;
+    background-color: $white;
+    font-size: $font-size-2;
+    color: $color-text-primary;
+    display: inline-flex;
+    align-items: center;
+    outline: none;
+  }
+
+  .shadow-focus-token {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: $font-size-0;
+    color: $grape-5;
+  }
+}
+
+// ------------------------------------------------------------
+// Spacing ruler
+// ------------------------------------------------------------
+
+.spacing-ruler {
+  display: flex;
+  flex-direction: column;
+  gap: $scale-3;
+}
+
+.spacing-item {
+  display: flex;
+  align-items: center;
+  gap: $scale-4;
+
+  .spacing-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: $scale-2;
+  }
+
+  .spacing-bar {
+    height: 16px;
+    background-color: $grape-3;
+    border-radius: $radius-sm;
+    min-width: 4px;
+  }
+
+  .spacing-label {
+    font-size: $font-size-1;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    width: 60px;
+  }
+
+  .spacing-value {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: $font-size-1;
+    color: $color-text-tertiary;
+    width: 80px;
+  }
+
+  .spacing-var {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: $font-size-1;
+    color: $grape-5;
+  }
+}

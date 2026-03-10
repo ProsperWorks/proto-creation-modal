@@ -1,0 +1,60 @@
+// ============================================================
+// Prototype Sandbox — Index page styles
+// Only used on the / route placeholder
+// ============================================================
+
+@use '../variables' as *;
+
+.prototype-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.prototype-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $scale-8;
+}
+
+.prototype-placeholder {
+  text-align: center;
+  max-width: 480px;
+
+  .proto-icon {
+    font-size: 48px;
+    color: $grape-purple;
+    margin-bottom: $scale-4;
+    line-height: 1;
+  }
+
+  p {
+    font-size: $font-size-3;
+    color: $color-text-secondary;
+    line-height: $line-height-base;
+  }
+
+  .proto-links {
+    display: flex;
+    gap: $scale-3;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+// Prototype logo — brand mark image
+.proto-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+// Docs sidebar footer
+.docs-sidebar-footer {
+  padding: $scale-3 $scale-2;
+  border-top: $border-width solid $color-border-default;
+  margin-top: auto;
+}

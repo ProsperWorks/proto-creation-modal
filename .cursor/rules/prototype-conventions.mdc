@@ -1,0 +1,32 @@
+---
+description: Copper prototype page conventions — setup rules and constraints for the index page prototype
+alwaysApply: true
+---
+
+# Prototype Page Conventions
+
+The index route (`app/templates/index.hbs`, served at `http://localhost:4200/`) is the **dedicated prototyping canvas**.
+
+## Hard Rules
+
+- **Never touch the `<header class="topbar">` block** — it is a shared UI for toggling between Prototype and Design System pages.
+- **Only use existing design system styles and `Cu::` components.** Do not create new component SCSS files. Do not add to `app/styles/components/`.
+- **Prototype-specific CSS goes in the dir `app/styles/prototype/`** Stick to `_prototype.scss` if the prototype only requires a single page, or for page-level scaffold classes (e.g. grid wrappers, positioning helpers unique to the prototype) However, if multiple pages are required, freely create separate SCSS files. Prefix these SCSS files with `proto-`.
+
+## Layout Bootstrap
+
+The `prototype-main` area is a centered flex container (`align-items: center; justify-content: center; padding: 40px`). Drop a `.modal` directly inside it to display a centered dialog — no backdrop needed.
+
+```hbs
+<main class="prototype-main">
+  <div class="modal">
+    <div class="modal-header">…</div>
+    <div class="modal-body">…</div>
+    <div class="modal-footer justify-between">…</div>
+  </div>
+</main>
+```
+
+## Ask Before Improvising
+
+If a required UI pattern has no direct design-system equivalent, **propose the closest existing match and ask the user to confirm** before proceeding.

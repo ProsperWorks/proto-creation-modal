@@ -1,0 +1,40 @@
+// ============================================================
+// Copper Design System — Main Stylesheet
+// Import order matters: variables → reset → base → components
+// ============================================================
+
+// 1. Tokens & variables (no output, just SCSS vars)
+@use 'variables' as *;
+
+// 1b. Dark theme CSS custom property overrides
+@use 'dark-theme';
+
+// 2. Reset
+@use 'reset';
+
+// 3. Typography classes
+@use 'typography';
+
+// 4. Utilities
+@use 'utilities';
+
+// 5. Components
+@use 'components/button';
+@use 'components/icon';
+@use 'components/tag';
+@use 'components/form';
+@use 'components/avatar';
+@use 'components/table';
+@use 'components/card';
+@use 'components/nav';
+@use 'components/dropdown';
+@use 'components/modal';
+@use 'components/toast';
+@use 'components/tooltip';
+
+// 6. Prototype sandbox styles
+@use 'prototype/prototype';
+@use 'prototype/proto-creation-modal';
+
+// 7. Docs microsite styles
+@use 'docs/docs-layout';

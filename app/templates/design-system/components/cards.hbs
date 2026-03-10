@@ -1,0 +1,78 @@
+{{page-title "Cards — Design System"}}
+
+<div class="docs-content">
+  <header class="docs-page-header">
+    <h1 class="docs-page-title">Cards</h1>
+    <p class="docs-page-description">
+      Cards group related content on a surface. They support header, body, and footer sections.
+    </p>
+  </header>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Default</h2>
+    <div class="docs-canvas docs-canvas-block">
+      <div style="width: 320px;">
+        <Cu::Card @title="Contact details" @subtitle="Core CRM record">
+          <:body>
+            <p class="text-body text-secondary">
+              This card has a default border and shows a title/subtitle pair in the header.
+            </p>
+          </:body>
+          <:footer>
+            <Cu::Button @variant="secondary" @size="sm">Edit</Cu::Button>
+            <Cu::Button @variant="primary" @size="sm">Save</Cu::Button>
+          </:footer>
+        </Cu::Card>
+      </div>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Elevated</h2>
+    <div class="docs-canvas docs-canvas-block" style="background: #f1f1f1; padding: 32px;">
+      <div style="width: 320px;">
+        <Cu::Card @variant="elevated" @title="Elevated card">
+          <:body>
+            <p class="text-body text-secondary">Floats above the page with a box shadow. No border.</p>
+          </:body>
+        </Cu::Card>
+      </div>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Flat</h2>
+    <div class="docs-canvas docs-canvas-block">
+      <div style="width: 320px;">
+        <Cu::Card @variant="flat" @title="Flat card">
+          <:body>
+            <p class="text-body text-secondary">Uses grey background. No border, no shadow.</p>
+          </:body>
+        </Cu::Card>
+      </div>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2 class="docs-section-title">Custom header</h2>
+    <div class="docs-canvas docs-canvas-block">
+      <div style="width: 360px;">
+        <Cu::Card>
+          <:header>
+            <div class="d-flex items-center gap-3">
+              <Cu::Avatar @initials="AC" @color="indigo" />
+              <div>
+                <div class="card-title">Acme Corp</div>
+                <div class="card-subtitle">Enterprise · San Francisco</div>
+              </div>
+            </div>
+            <Cu::Tag @variant="success">Active</Cu::Tag>
+          </:header>
+          <:body>
+            <p class="text-body text-secondary">ARR: $120,000 · 15 employees</p>
+          </:body>
+        </Cu::Card>
+      </div>
+    </div>
+  </div>
+</div>

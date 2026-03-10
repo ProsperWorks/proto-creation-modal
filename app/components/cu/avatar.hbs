@@ -1,0 +1,32 @@
+{{!--
+  cu/avatar — Profile image or initials avatar
+  Mirrors Figma "Cell type=Avi" component
+
+  @arg src      {string}  Image URL (renders <img> when provided)
+  @arg initials {string}  1–2 char fallback when no image (e.g. "JD")
+  @arg name     {string}  Full name for aria-label / alt text
+  @arg size     {string}  '2xs' | 'xs' | 'sm' | 'md' (default) | 'lg' | 'xl' | '3xl' | '2xl'
+  @arg color    {string}  Initials bg color: 'grape' (default) | 'indigo' | 'green' | 'red' | 'grey'
+
+  Usage:
+    <Cu::Avatar @initials="JD" @name="Jane Doe" />
+    <Cu::Avatar @src="/assets/images/user.jpg" @name="Jane Doe" @size="lg" />
+--}}
+
+<span
+  class={{concat
+    "avatar"
+    " avatar-" (or @size "md")
+    " avatar-" (or @color "grape")
+    (if @class (concat " " @class))
+  }}
+  role="img"
+  aria-label={{or @name @initials "Avatar"}}
+  ...attributes
+>
+  {{#if @src}}
+    <img src={{@src}} alt={{or @name @initials ""}} />
+  {{else}}
+    {{@initials}}
+  {{/if}}
+</span>
